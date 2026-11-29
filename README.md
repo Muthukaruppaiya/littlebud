@@ -47,7 +47,7 @@ The home hero plays `public/video/*.mp4` frame by frame as you scroll, drawn on 
 - `public/hero-frames/m/`: 720×1280 portrait frames for phones (~2.1 MB)
 - `public/hero-frames/d/`: 1600×900 landscape frames for desktop (~2.2 MB). Each has a sharp centre and soft blurred edges, because the source clip is portrait.
 
-On desktop, each mouse-wheel or trackpad scroll glides smoothly to the next stop (`STOPS` and `GLIDE` in `HeroVideo.tsx`): two scrolls play the whole clip and the third moves on to the page. Phones use normal touch scrolling over a shorter distance.
+On desktop, each mouse-wheel or trackpad scroll glides smoothly to the next stop (`STOPS` and `GLIDE` in `HeroVideo.tsx`): three scrolls play the whole clip and the fourth moves on to the page. Phones use normal touch scrolling over a shorter distance.
 
 To swap in a new clip, re-extract both sets and update `FRAME_COUNT` in `src/components/home/HeroVideo.tsx`:
 

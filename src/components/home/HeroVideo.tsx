@@ -22,8 +22,8 @@ const pickSet = (): SetKey => (window.innerWidth >= window.innerHeight ? 'd' : '
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Each wheel/trackpad gesture glides to the next stop: 2 scrolls play the clip, the 3rd moves on */
-const STOPS = [0, 0.5, 1];
+/** Each wheel/trackpad gesture glides to the next stop: 3 scrolls play the clip, the 4th moves on */
+const STOPS = [0, 1 / 3, 2 / 3, 1];
 const GLIDE = 1.35; // seconds per stop
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -182,7 +182,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
           scrollTrigger: {
             trigger: el,
             start: 'top top',
-            end: '+=200%',
+            end: '+=300%',
             pin: true,
             scrub: 0.5,
             invalidateOnRefresh: true,
@@ -193,6 +193,9 @@ export function HeroVideo({ ready }: { ready: boolean }) {
         });
 
         gsap.set('.hv-end-line', { yPercent: 110 });
+        const captionIn = (t: string) =>
+          gsap.fromTo(t, { opacity: 0, y: 50, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', ease: 'power2.out', duration: 0.12 });
+        const captionOut = (t: string) => gsap.to(t, { opacity: 0, y: -40, filter: 'blur(10px)', ease: 'power2.in', duration: 0.08 });
         tl.to(
           '.hv-title',
           {
@@ -206,43 +209,13 @@ export function HeroVideo({ ready }: { ready: boolean }) {
         )
           .to('.hv-intro', { autoAlpha: 0, y: 30, duration: 0.1 }, 0.02)
           .fromTo('.hv-shade', { opacity: 1 }, { opacity: 0.55, duration: 0.25 }, 0)
-          .fromTo(
-            '.hv-mid',
-            { opacity: 0, y: 50, filter: 'blur(10px)' },
-            {
-              opacity: 1,
-              y: 0,
-              filter: 'blur(0px)',
-              ease: 'power2.out',
-              duration: 0.12,
-            },
-            0.26,
-          )
-          .to(
-            '.hv-mid',
-            {
-              opacity: 0,
-              y: -40,
-              filter: 'blur(10px)',
-              ease: 'power2.in',
-              duration: 0.1,
-            },
-            0.6,
-          )
-          .fromTo('.hv-end-shade', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.68)
-          .fromTo('.hv-end-line', { yPercent: 110 }, { yPercent: 0, ease: 'power3.out', stagger: 0.03, duration: 0.12 }, 0.74)
-          .fromTo(
-            '.hv-end-fade',
-            { autoAlpha: 0, y: 24 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              ease: 'power2.out',
-              stagger: 0.03,
-              duration: 0.1,
-            },
-            0.8,
-          )
+          .add(captionIn('.hv-mid'), 0.16)
+          .add(captionOut('.hv-mid'), 0.42)
+          .add(captionIn('.hv-mid2'), 0.5)
+          .add(captionOut('.hv-mid2'), 0.74)
+          .fromTo('.hv-end-shade', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.8)
+          .fromTo('.hv-end-line', { yPercent: 110 }, { yPercent: 0, ease: 'power3.out', stagger: 0.03, duration: 0.12 }, 0.84)
+          .fromTo('.hv-end-fade', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'power2.out', stagger: 0.03, duration: 0.1 }, 0.87)
           .to({}, { duration: 0.05 }, 0.95)
           .fromTo('.hv-vf', { scale: 1 }, { scale: 0.97, duration: 1 }, 0)
           .to('.hv-progress', { scaleX: 1, duration: 1 }, 0);
@@ -411,6 +384,14 @@ export function HeroVideo({ ready }: { ready: boolean }) {
         <p className="hero-title-glow font-hand text-3xl text-butter-100">behind every frame</p>
         <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
           patience, warmth <em className="text-blush-200">&amp; a lot of love.</em>
+        </p>
+      </div>
+
+      {/* Second caption */}
+      <div className="hv-mid2 pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-auto sm:right-[7vw] sm:max-w-xl sm:px-0 sm:text-right">
+        <p className="hero-title-glow font-hand text-3xl text-butter-100">gentle &amp; baby-led</p>
+        <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
+          every smile, <em className="text-blush-200">at their own pace.</em>
         </p>
       </div>
 
