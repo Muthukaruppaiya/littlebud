@@ -1,0 +1,10 @@
+{
+  "name": "The Little Bud Photography",
+  "short_name": "Little Bud",
+  "description": "Newborn, maternity, cake smash & family photography in Theni",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8F1",
+  "theme_color": "#D97B6F",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
