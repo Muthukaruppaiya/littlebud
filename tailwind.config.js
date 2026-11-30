@@ -4,41 +4,54 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Ivory & linen base
+        // ---- Blanc theme ----
+        // Theme tokens keep their names so every component follows the theme:
+        // "cream" = page surfaces (white / soft porcelain), "cocoa" = text (neutral near-black),
+        // "gold" = champagne accent (100/200 tints, 500+ readable on white), "taupe" = quiet greys.
         cream: {
-          50: '#FDFBF7',
-          100: '#F7F3EC',
-          200: '#EFE8DC',
-          300: '#E2D8C7',
+          50: '#FAF9F6',
+          100: '#FFFFFF',
+          200: '#F6F4F0',
+          300: '#E8E4DD',
         },
-        // Champagne / antique gold: the signature accent
         gold: {
-          100: '#F6EFE3',
-          200: '#EBDDC4',
-          300: '#DCC59E',
-          400: '#C4A574',
-          500: '#A8834C',
-          600: '#8A6A3B',
-          700: '#6E5430',
+          100: '#F8F3EA',
+          200: '#EFE4CF',
+          300: '#DCC398',
+          400: '#C9A96E',
+          500: '#B08D52',
+          600: '#8F6F3B',
+          700: '#6F552C',
         },
-        // Warm greige for quiet secondary tones
         taupe: {
-          100: '#F1EEEA',
-          200: '#E3DDD5',
-          300: '#CFC6BA',
-          400: '#A89A8A',
-          500: '#7D6F62',
-          600: '#5F544A',
+          100: '#F4F3F0',
+          200: '#EAE7E2',
+          300: '#D4CFC7',
+          400: '#A39E96',
+          500: '#78736C',
+          600: '#58544F',
         },
-        // Espresso: text and dark sections
         cocoa: {
-          300: '#BDB2A8',
-          400: '#978A80',
-          500: '#75685F',
-          600: '#574B45',
-          700: '#3D3430',
-          800: '#2A2320',
-          900: '#1A1512',
+          300: '#B7B3AC',
+          400: '#8F8B85',
+          500: '#6C6964',
+          600: '#4E4C48',
+          700: '#34332F',
+          800: '#1F1E1C',
+          900: '#111111',
+        },
+        // Fixed palettes that never flip: ink = true black surfaces, ivory = light text on them
+        ink: {
+          950: '#030303',
+          900: '#070707',
+          800: '#0F0F0F',
+          700: '#1A1A1A',
+        },
+        ivory: {
+          50: '#FBF8F2',
+          100: '#F3EDE2',
+          200: '#E4DACA',
+          300: '#C9BEAC',
         },
       },
       fontFamily: {
@@ -52,9 +65,9 @@ export default {
         '5xl': '2.75rem',
       },
       boxShadow: {
-        soft: '0 10px 40px -14px rgba(26, 21, 18, 0.16)',
-        lift: '0 30px 70px -24px rgba(26, 21, 18, 0.32)',
-        glow: '0 0 0 6px rgba(168, 131, 76, 0.16)',
+        soft: '0 14px 40px -18px rgba(17, 17, 17, 0.16)',
+        lift: '0 34px 80px -30px rgba(17, 17, 17, 0.28)',
+        glow: '0 0 0 6px rgba(201, 169, 110, 0.18)',
       },
       keyframes: {
         float: {

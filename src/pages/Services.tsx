@@ -84,8 +84,8 @@ export function Services() {
                 scrollToEl(document.getElementById(s.slug), -130);
                 history.replaceState(null, '', `#${s.slug}`);
               }}
-              className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-all duration-300 ${
-                active === s.slug ? 'bg-cocoa-800 text-white' : 'text-cocoa-600 hover:bg-white'
+              className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-300 ${
+                active === s.slug ? 'bg-gold-500 text-ink-900' : 'text-cocoa-600 hover:bg-cream-200'
               }`}
             >
               <SessionIcon name={s.icon} className="h-4 w-4" />
@@ -111,7 +111,7 @@ export function Services() {
                     className="transition-transform duration-[1.5s] hover:scale-105"
                   />
                 </div>
-                <span className={`absolute -top-5 ${flip ? '-left-3' : '-right-3'} grid h-16 w-16 animate-float place-items-center rounded-full bg-white shadow-lift ${s.tint.text}`}>
+                <span className={`absolute -top-5 ${flip ? '-left-3' : '-right-3'} grid h-16 w-16 animate-float place-items-center rounded-full bg-cream-200 shadow-lift ${s.tint.text}`}>
                   <SessionIcon name={s.icon} className="h-7 w-7" />
                 </span>
               </div>
@@ -131,8 +131,8 @@ export function Services() {
                   {s.description}
                 </Reveal>
 
-                <Reveal delay={260} className="mt-7 rounded-3xl bg-white p-6 ring-1 ring-cocoa-700/5">
-                  <h3 className="font-sans text-sm font-extrabold uppercase tracking-[.16em] text-cocoa-400">What’s included</h3>
+                <Reveal delay={260} className="mt-7 rounded-3xl bg-cream-200 p-6 ring-1 ring-black/[0.06]">
+                  <h3 className="font-sans text-sm font-medium uppercase tracking-[.16em] text-cocoa-400">What’s included</h3>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {s.includes.map((x) => (
                       <li key={x} className="flex gap-3 text-[15px] font-semibold text-cocoa-600">
@@ -146,7 +146,7 @@ export function Services() {
                 </Reveal>
 
                 <Reveal delay={320} className="mt-4 rounded-3xl bg-gold-100/70 p-6">
-                  <h3 className="flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-[.16em] text-[#7A5E33]">
+                  <h3 className="flex items-center gap-2 font-sans text-sm font-medium uppercase tracking-[.16em] text-gold-500">
                     <Lightbulb className="h-4 w-4" /> Good to know
                   </h3>
                   <ul className="mt-3 space-y-2 text-[15px] text-cocoa-600">
@@ -178,7 +178,7 @@ export function Services() {
       {/* Catalogue callout */}
       <section className="container-x">
         <Reveal className="flex flex-col items-center gap-6 rounded-5xl bg-taupe-100 p-8 text-center md:flex-row md:p-12 md:text-left">
-          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl bg-white text-taupe-600 shadow-soft">
+          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl bg-cream-200 text-taupe-600 shadow-soft">
             <ShoppingBag className="h-9 w-9" />
           </span>
           <div className="flex-1">

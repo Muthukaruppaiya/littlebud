@@ -23,6 +23,30 @@ export const CATEGORIES: { id: PhotoCategory | 'all'; label: string }[] = [
 ];
 
 export const PHOTOS: Photo[] = [
+  { id: 'golden-carriage', src: p('newborn-golden-carriage'), alt: 'Newborn girl asleep in a golden carriage cradle with pink roses and pearls against an enchanted garden backdrop — newborn photoshoot in Theni', category: 'newborn', shape: 'landscape', caption: 'Once upon a dream' },
+  { id: 'cake-smash-bath', src: p('cake-smash-milk-bath'), alt: 'Smiling baby in a clear milk bath tub surrounded by watermelon, oranges and grapes on a sunny yellow backdrop — fruit bath cake smash session', category: 'milestone', shape: 'portrait', caption: 'Fruit & milk bath' },
+  { id: 'twins-daisies', src: p('newborn-twins-basket-daisies'), alt: 'Newborn twins swaddled in cream side by side in a woven basket with daisies, ferns and a white lantern', category: 'newborn', shape: 'landscape', caption: 'Double the love' },
+  { id: 'maternity-saree', src: p('maternity-silk-saree'), alt: 'Expectant mother in a teal and gold Kanchipuram silk saree with jasmine and marigold strings — maternity photoshoot in Theni', category: 'maternity', shape: 'portrait', caption: 'Silk & glow' },
+  { id: 'mermaid', src: p('baby-mermaid-shell'), alt: 'Laughing baby girl in a crochet mermaid outfit sitting in a giant seashell against an underwater backdrop', category: 'milestone', shape: 'square', caption: 'Little mermaid' },
+  { id: 'krishna', src: p('baby-krishna-theme'), alt: 'Baby dressed as little Krishna with a peacock feather, holding a butter pot among brass urns and clay pots', category: 'milestone', shape: 'landscape', caption: 'Little Kanna' },
+  { id: 'maternity-moon', src: p('maternity-silhouette-moon'), alt: 'Black and white silhouette of an expectant couple touching foreheads inside a glowing moon circle', category: 'maternity', shape: 'square', caption: 'Moonlit bump' },
+  { id: 'lavender-barrel', src: p('baby-lavender-barrel'), alt: 'Smiling baby girl in a lavender wrap peeking out of a wooden barrel with purple ferns and flowers', category: 'milestone', shape: 'square', caption: 'Lavender days' },
+  { id: 'lips-macro', src: p('newborn-lips-macro-bw'), alt: 'Black and white macro detail of a sleeping newborn’s lips and nose', category: 'newborn', shape: 'landscape', caption: 'Tiny details' },
+  { id: 'twins-peacock', src: p('newborn-twins-peacock'), alt: 'Sleeping newborn twins in cream wraps with pearls on purple fur, surrounded by peacock feathers', category: 'newborn', shape: 'landscape', caption: 'Twin blessings' },
+  { id: 'jungle-barrel', src: p('baby-jungle-barrel'), alt: 'Baby boy with a leaf crown in a wooden barrel against a jungle animal backdrop', category: 'milestone', shape: 'portrait', caption: 'Jungle explorer' },
+  { id: 'purple-bowl', src: p('newborn-purple-bowl'), alt: 'Sleeping newborn swaddled in purple with a floral headband in a wooden bowl surrounded by green leaves and pink orchids', category: 'newborn', shape: 'landscape', caption: 'Purple dreams' },
+  { id: 'silhouette-bw', src: p('family-newborn-silhouette-bw'), alt: 'Black and white backlit silhouette of mother and father touching foreheads over their sleeping newborn', category: 'family', shape: 'square', caption: 'Three of us' },
+  { id: 'peacock-gold', src: p('newborn-peacock-gold-silk'), alt: 'Smiling newborn wrapped in gold silk in a glass bowl, framed by peacock feathers and pearls on an olive backdrop', category: 'newborn', shape: 'landscape', caption: 'Gold & peacock' },
+  { id: 'birthday-balloon', src: p('first-birthday-pink-balloon'), alt: 'One-year-old girl in a pink tulle dress holding a pearl string beside a number one balloon with a gold crown', category: 'milestone', shape: 'portrait', caption: 'Turning one' },
+  { id: 'parents-kiss', src: p('parents-kiss-newborn'), alt: 'Father kissing mother’s forehead as they cradle their sleeping newborn in soft window light', category: 'family', shape: 'portrait', caption: 'Forehead kisses' },
+  { id: 'pink-sunglasses', src: p('newborn-pink-sunglasses'), alt: 'Newborn girl wrapped in blush pink wearing tiny round sunglasses and a floral headband', category: 'newborn', shape: 'landscape', caption: 'Too cool' },
+  { id: 'pavadai', src: p('baby-traditional-pavadai'), alt: 'Smiling baby girl in a traditional magenta silk pavadai and orange dupatta beside a carved wooden stool and brass lamps', category: 'milestone', shape: 'square', caption: 'Pattu pavadai' },
+  { id: 'party-hat', src: p('newborn-sleeping-party-hat'), alt: 'Smiling sleeping newborn with a tiny pink party hat, resting her chin on her hands on a blush backdrop', category: 'newborn', shape: 'landscape', caption: 'Party of one' },
+  { id: 'teal-peacock', src: p('newborn-teal-peacock'), alt: 'Newborn wrapped in teal in a wooden bowl with fur, framed by peacock feathers and gold beads', category: 'newborn', shape: 'landscape', caption: 'Peacock blue' },
+  { id: 'one-crawl', src: p('first-birthday-one-crawl'), alt: 'Laughing baby girl with a lace crown crawling toward a gold bead string in front of a ONE sign', category: 'milestone', shape: 'portrait', caption: 'Hello, one!' },
+  { id: 'gold-lace', src: p('baby-gold-lace-tulle'), alt: 'Smiling baby girl in a gold lace romper and pearl headband lying on deep maroon tulle', category: 'milestone', shape: 'landscape', caption: 'Golden giggles' },
+  { id: 'white-flokati', src: p('newborn-white-flokati'), alt: 'Smiling sleeping newborn swaddled in white on a cream flokati rug with a feather headband', category: 'newborn', shape: 'landscape', caption: 'Cloud nine' },
+  { id: 'grapes-basket', src: p('newborn-grapes-basket'), alt: 'Wide-eyed baby swaddled in green and purple in a wicker basket with bunches of grapes on dark wood', category: 'newborn', shape: 'square', caption: 'Vineyard baby' },
   { id: 'floral-basket', src: p('baby-floral-basket'), alt: 'Baby girl in a pink lace romper lying in a basket of peonies and roses — 100 days milestone photoshoot in Theni', category: 'milestone', shape: 'portrait', caption: 'In full bloom' },
   { id: 'family-gaze', src: p('family-portrait-gaze'), alt: 'Parents gazing at each other while holding their baby girl against a brown studio backdrop', category: 'family', shape: 'square', caption: 'Our little world' },
   { id: 'sleeping', src: p('newborn-sleeping-flokati'), alt: 'Sleeping baby on a cream flokati rug with a blush knit wrap and aqua flower headband', category: 'newborn', shape: 'portrait', caption: 'Sweet dreams' },
@@ -48,3 +72,9 @@ export const FEATURE = {
   cta: byId('family-laugh'),
   byId,
 };
+
+/** Curated order for the home page's side-scrolling gallery */
+export const HOME_PICKS: Photo[] = [
+  'golden-carriage', 'twins-daisies', 'cake-smash-bath', 'maternity-saree', 'parents-kiss', 'mermaid',
+  'peacock-gold', 'krishna', 'birthday-balloon', 'maternity-moon', 'pink-sunglasses', 'lavender-barrel',
+].map((id) => PHOTOS.find((x) => x.id === id)!);

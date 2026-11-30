@@ -14,7 +14,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <span className={`block font-display text-xl font-semibold tracking-tight ${light ? 'text-white' : 'text-cocoa-800'}`}>
           the little bud
         </span>
-        <span className={`mt-1 block font-hand text-base ${light ? 'text-gold-200' : 'text-gold-500'}`}>
+        <span className={`mt-1 block font-hand text-base ${light ? 'text-gold-300' : 'text-gold-500'}`}>
           by {SITE.photographer}
         </span>
       </span>
@@ -50,6 +50,7 @@ export function Navbar() {
   }, [open]);
 
   const scrolled = y > 24;
+  const onHero = pathname === '/' && !scrolled && !open;
   const docH = typeof document !== 'undefined' ? document.documentElement.scrollHeight - window.innerHeight : 1;
   const progress = docH > 0 ? Math.min(1, y / docH) : 0;
 
@@ -60,25 +61,35 @@ export function Navbar() {
       >
         <div
           className={`transition-all duration-500 ${
-            scrolled ? 'bg-cream-50/80 py-2.5 shadow-[0_6px_30px_-18px_rgba(28,23,20,.35)] backdrop-blur-xl' : 'py-5'
+            scrolled ? 'border-b border-black/[0.06] bg-white/80 py-3 backdrop-blur-xl backdrop-saturate-150' : 'border-b border-transparent py-6'
           }`}
         >
           <div className="container-x flex items-center justify-between gap-6">
-            <Logo />
+            <Logo light={onHero} />
 
-            <nav aria-label="Main" className="hidden items-center gap-1 rounded-full bg-white/60 p-1.5 ring-1 ring-cocoa-700/5 backdrop-blur lg:flex">
+            <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
               {NAV_LINKS.map((l) => (
                 <NavLink
                   key={l.to}
                   to={l.to}
                   end={l.to === '/'}
                   className={({ isActive }) =>
-                    `rounded-full px-4 py-2 text-sm font-bold transition-all duration-300 ${
-                      isActive ? 'bg-gold-500 text-white shadow-md' : 'text-cocoa-600 hover:bg-gold-100 hover:text-gold-600'
+                    `group relative py-2 text-[11px] font-normal uppercase tracking-[0.28em] transition-colors duration-500 ${
+                      isActive ? (onHero ? 'text-gold-300' : 'text-cocoa-900') : onHero ? 'text-white/80 hover:text-white' : 'text-cocoa-500 hover:text-cocoa-900'
                     }`
                   }
                 >
-                  {l.label}
+                  {({ isActive }) => (
+                    <>
+                      {l.label}
+                      <span
+                        aria-hidden
+                        className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-gradient-to-r from-gold-300 to-transparent transition-transform duration-700 ease-[cubic-bezier(.7,0,.2,1)] ${
+                          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                        }`}
+                      />
+                    </>
+                  )}
                 </NavLink>
               ))}
             </nav>
@@ -98,7 +109,7 @@ export function Navbar() {
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 aria-label={open ? 'Close menu' : 'Open menu'}
-                className="relative z-[70] grid h-11 w-11 place-items-center rounded-full bg-white text-cocoa-700 shadow-soft ring-1 ring-cocoa-700/5 transition hover:scale-105 lg:hidden"
+                className="relative z-[70] grid h-11 w-11 place-items-center rounded-full bg-cream-200 text-cocoa-700 shadow-soft ring-1 ring-black/[0.06] transition hover:scale-105 lg:hidden"
               >
                 {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
               </button>

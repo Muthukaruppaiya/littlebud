@@ -58,7 +58,7 @@ ffmpeg -i clip.mp4 -an -vf "scale=1080:1920:flags=lanczos" -c:v libwebp -quality
 ffmpeg -i clip.mp4 -an -filter_complex "[0:v]split[a][b];[a]scale=1920:-2:flags=lanczos,crop=1920:1080:0:961,boxblur=36:2[bg];[b]scale=1248:-2:flags=lanczos,crop=1248:1080:0:386,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(min(X,W-1-X)/204,0,1)'[fg];[bg][fg]overlay=336:0,format=yuv420p" -c:v libwebp -quality 88 -compression_level 6 public/hero-frames/d/f%03d.webp
 ```
 
-The site doesn't load the `.mp4` itself. Move it out of `public/` before deploying to save 4.5 MB in `dist/`.
+The Instagram strip on the home page plays this `.mp4` in its first card (loaded only when that card scrolls into view), so keep it in `public/video/`. Add your own Reels in `public/reels/` and list them in `src/data/reels.ts`.
 
 ## Before launch: checklist
 - [ ] Add photos for Maternity, Cake Smash, Bean Bag and Bathtub (`src/data/sessions.ts`, `src/data/catalogue.ts`), and a portrait of Chandini for the About page.

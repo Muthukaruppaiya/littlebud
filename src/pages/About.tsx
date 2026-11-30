@@ -72,7 +72,7 @@ export function About() {
             </Reveal>
             <Reveal as="p" delay={180}>
               I trained in newborn posing and safety with{' '}
-              <a href={SITE.trainedBy.url} target="_blank" rel="noopener" className="link-underline font-bold text-cocoa-700">
+              <a href={SITE.trainedBy.url} target="_blank" rel="noopener" className="link-underline font-medium text-cocoa-700">
                 {SITE.trainedBy.name}
               </a>
               , and every session I do is built around one simple rule: <strong className="text-cocoa-700">baby comes first</strong>. Comfort, warmth
@@ -98,12 +98,12 @@ export function About() {
       </section>
 
       {/* Safety */}
-      <section className="section bg-white/60">
+      <section className="section border-y border-black/[0.05] bg-cream-50">
         <div className="container-x">
           <SectionHeading eyebrow="Safety first, always" title="How we care for" accent="your newborn" text="Newborn photography is all about trust. Here’s what you can expect at every session." />
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SAFETY.map(({ I, title, text }, i) => (
-              <Reveal key={title} delay={i * 80} className="group rounded-4xl bg-cream-50 p-7 ring-1 ring-cocoa-700/5 transition-all duration-500 hover:-translate-y-1.5 hover:bg-white hover:shadow-lift">
+              <Reveal key={title} delay={i * 80} className="group rounded-4xl bg-cream-50 p-7 ring-1 ring-black/[0.06] transition-all duration-500 hover:-translate-y-1.5 hover:bg-cream-200 hover:shadow-lift">
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold-100 text-gold-600 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                   <I className="h-6 w-6" />
                 </span>
@@ -127,14 +127,14 @@ export function About() {
 
       {/* Service area — local SEO */}
       <section className="container-x pb-10">
-        <Reveal className="rounded-5xl bg-white p-8 text-center shadow-soft ring-1 ring-cocoa-700/5 md:p-12">
+        <Reveal className="rounded-5xl bg-cream-200 p-8 text-center shadow-soft ring-1 ring-black/[0.06] md:p-12">
           <h2 className="text-3xl font-medium">Newborn & baby photography across Theni district</h2>
           <p className="mx-auto mt-3 max-w-2xl text-cocoa-500">
             Families visit us from all around — and outdoor sessions can be planned at your favourite spot.
           </p>
           <ul className="mt-7 flex flex-wrap justify-center gap-2">
             {SITE.areas.map((a) => (
-              <li key={a} className="rounded-full bg-taupe-100 px-4 py-2 text-sm font-bold text-taupe-600">
+              <li key={a} className="rounded-full bg-taupe-100 px-4 py-2 text-sm font-medium text-taupe-600">
                 {a}
               </li>
             ))}

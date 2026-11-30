@@ -87,8 +87,8 @@ export function HeroExpand({ ready }: { ready: boolean }) {
     <section ref={root} className="relative h-[100svh] overflow-hidden bg-cream-100" aria-labelledby="hero-title">
       {/* Background */}
       <div aria-hidden className="hero-fade pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-10 h-[34rem] w-[34rem] animate-blob bg-gold-200/70 blur-3xl" />
-        <div className="absolute -right-40 bottom-0 h-[30rem] w-[30rem] animate-blob bg-gold-200/70 blur-3xl [animation-delay:-6s]" />
+        <div className="absolute -left-40 top-10 h-[34rem] w-[34rem] animate-blob bg-gold-400/[0.07] blur-3xl" />
+        <div className="absolute -right-40 bottom-0 h-[30rem] w-[30rem] animate-blob bg-gold-400/[0.07] blur-3xl [animation-delay:-6s]" />
         <Star className="absolute left-[18%] top-[22%] h-7 w-7 animate-float text-gold-300" />
         <Heart className="absolute bottom-[20%] right-[20%] h-6 w-6 animate-float-slow text-gold-300" />
       </div>
@@ -113,11 +113,11 @@ export function HeroExpand({ ready }: { ready: boolean }) {
             fetchPriority="high"
             className="hero-img h-full w-full scale-[1.25] object-cover object-[50%_22%]"
           />
-          <div className="hero-caption pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-cocoa-900/75 via-cocoa-900/10 to-transparent opacity-0">
+          <div className="hero-caption pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-ink-900/75 via-ink-900/10 to-transparent opacity-0">
             <div className="container-x pb-16 sm:pb-20">
-              <p className="font-hand text-3xl text-gold-100">every tiny moment, forever</p>
+              <p className="font-hand text-3xl text-gold-300">every tiny moment, forever</p>
               <p className="mt-2 max-w-3xl font-display text-4xl leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-                Celebrating childhood <em className="text-gold-200">in photographs.</em>
+                Celebrating childhood <em className="text-gold-300">in photographs.</em>
               </p>
             </div>
           </div>
@@ -140,7 +140,7 @@ export function HeroExpand({ ready }: { ready: boolean }) {
               Catalogue <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-          <span className="hero-pop hidden items-center gap-2 text-xs font-extrabold uppercase tracking-[.25em] text-cocoa-400 sm:flex">
+          <span className="hero-pop hidden items-center gap-2 text-xs font-medium uppercase tracking-[.25em] text-cocoa-400 sm:flex">
             Scroll <ArrowDown className="h-4 w-4 animate-bounce" />
           </span>
         </div>

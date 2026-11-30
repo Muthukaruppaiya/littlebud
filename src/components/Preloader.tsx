@@ -51,14 +51,14 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   return (
     <div ref={root} className="fixed inset-0 z-[200]" aria-hidden>
       <div className="absolute inset-0 flex">
-        {['bg-cocoa-900', 'bg-[#1F1916]', 'bg-cocoa-900', 'bg-[#1F1916]'].map((c, i) => (
+        {['bg-ink-900', 'bg-ink-800', 'bg-ink-900', 'bg-ink-800'].map((c, i) => (
           <div key={i} className={`pl-panel h-full flex-1 ${c}`} />
         ))}
       </div>
       <div className="pl-inner absolute inset-0 grid place-items-center">
         <div className="text-center">
           <BudMark className="pl-mark mx-auto h-20 w-20" />
-          <p className="mt-5 overflow-hidden font-display text-4xl font-light tracking-tight text-cream-50 sm:text-6xl">
+          <p className="mt-5 overflow-hidden font-display text-4xl font-light tracking-tight text-ivory-50 sm:text-6xl">
             {['the', 'little', 'bud'].map((w) => (
               <span key={w} className="pl-word mr-3 inline-block last:mr-0">
                 {w}

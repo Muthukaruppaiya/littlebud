@@ -48,7 +48,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       end: addDays(birth, -6 * 7),
       bookBy: addDays(birth, -16 * 7),
       icon: HeartHandshake,
-      color: 'bg-cream-100 text-[#6B5D52]',
+      color: 'bg-cream-100 text-taupe-500',
     });
   }
   list.push(
@@ -69,7 +69,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       start: addDays(addMonths(birth, 3), -7),
       end: addDays(addMonths(birth, 3), 21),
       icon: Sparkles,
-      color: 'bg-gold-100 text-[#7A5E33]',
+      color: 'bg-gold-100 text-gold-500',
     },
     {
       id: 'sitter',
@@ -186,7 +186,7 @@ export function Planner() {
           {/* Form */}
           <Reveal as="form" onSubmit={(e: FormEvent) => e.preventDefault()} className="card h-max space-y-6 p-6 sm:p-8 lg:sticky lg:top-28">
             <div>
-              <p className="mb-3 text-sm font-extrabold text-cocoa-700">I am…</p>
+              <p className="mb-3 text-sm font-medium text-cocoa-700">I am…</p>
               <div className="grid grid-cols-2 gap-2 rounded-2xl bg-cream-200 p-1.5">
                 {(
                   [
@@ -199,8 +199,8 @@ export function Planner() {
                     type="button"
                     onClick={() => setMode(v)}
                     aria-pressed={mode === v}
-                    className={`rounded-xl px-3 py-3 text-sm font-bold transition-all duration-300 ${
-                      mode === v ? 'bg-white text-gold-600 shadow-soft' : 'text-cocoa-500 hover:text-cocoa-700'
+                    className={`rounded-xl px-3 py-3 text-sm font-medium transition-all duration-300 ${
+                      mode === v ? 'bg-cream-200 text-gold-600 shadow-soft' : 'text-cocoa-500 hover:text-cocoa-700'
                     }`}
                   >
                     {l}
@@ -210,14 +210,14 @@ export function Planner() {
             </div>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-extrabold text-cocoa-700">
+              <span className="mb-2 block text-sm font-medium text-cocoa-700">
                 {mode === 'expecting' ? 'Estimated due date' : 'Baby’s date of birth'}
               </span>
               <input type="date" required value={date} onChange={(e) => setDate(e.target.value)} className="input" />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-extrabold text-cocoa-700">
+              <span className="mb-2 block text-sm font-medium text-cocoa-700">
                 Baby’s name <span className="font-semibold text-cocoa-400">(optional)</span>
               </span>
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aadhya" className="input" maxLength={30} />
@@ -257,14 +257,14 @@ export function Planner() {
                           <I className="h-6 w-6" />
                         </span>
                         <div
-                          className={`rounded-4xl bg-white p-6 ring-1 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${
-                            st === 'now' || st === 'book' ? 'ring-2 ring-gold-300' : 'ring-cocoa-700/5'
+                          className={`rounded-4xl bg-cream-200 p-6 ring-1 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${
+                            st === 'now' || st === 'book' ? 'ring-2 ring-gold-300' : 'ring-black/[0.06]'
                           } ${st === 'past' ? 'opacity-60' : ''}`}
                         >
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                               <h3 className="text-2xl font-medium">{m.title}</h3>
-                              <p className="mt-1 flex items-center gap-2 text-sm font-bold text-cocoa-500">
+                              <p className="mt-1 flex items-center gap-2 text-sm font-medium text-cocoa-500">
                                 <CalendarDays className="h-4 w-4 text-gold-500" />
                                 {fmt(m.start)} – {fmt(m.end)}
                               </p>
@@ -273,7 +273,7 @@ export function Planner() {
                           </div>
                           <p className="mt-3 leading-relaxed text-cocoa-500">{m.why}</p>
                           {m.bookBy && st === 'upcoming' && (
-                            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold-100 px-3 py-1 text-xs font-extrabold text-[#7A5E33]">
+                            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold-100 px-3 py-1 text-xs font-medium text-gold-500">
                               <Clock className="h-3.5 w-3.5" /> Best to reserve by {fmt(m.bookBy)}
                             </p>
                           )}
@@ -304,13 +304,13 @@ export function Planner() {
 
 function StatusChip({ st, days }: { st: ReturnType<typeof statusOf>; days: number }) {
   const map = {
-    now: { cls: 'bg-gold-500 text-white', text: 'Perfect time — now!', I: Sparkles },
+    now: { cls: 'bg-gold-500 text-ink-900', text: 'Perfect time — now!', I: Sparkles },
     book: { cls: 'bg-gold-100 text-gold-600', text: `Book now · in ${days} days`, I: Clock },
     upcoming: { cls: 'bg-cream-200 text-cocoa-600', text: `In ${days} days`, I: Clock },
     past: { cls: 'bg-cream-200 text-cocoa-400', text: 'Window passed', I: CheckCircle2 },
   }[st];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold ${map.cls}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium ${map.cls}`}>
       <map.I className="h-3.5 w-3.5" />
       {map.text}
     </span>

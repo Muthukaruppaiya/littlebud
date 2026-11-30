@@ -91,22 +91,22 @@ export function HorizontalGallery({ photos, onOpen }: { photos: Photo[]; onOpen:
   const sizes = ['h-[62svh] w-[78vw] sm:w-[34vw]', 'h-[48svh] w-[70vw] sm:w-[40vw] self-end', 'h-[56svh] w-[72vw] sm:w-[28vw]', 'h-[66svh] w-[80vw] sm:w-[44vw] self-start'];
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-cocoa-800 text-cream-100" aria-label="Selected work">
+    <section ref={root} className="relative overflow-hidden bg-cream-50 text-cocoa-700" aria-label="Selected work">
       <div
         ref={track}
         className={`flex h-[100svh] items-center gap-6 px-[6vw] sm:gap-10 ${motion ? 'w-max' : 'no-scrollbar overflow-x-auto'}`}
       >
         {/* Intro panel */}
         <div className="flex w-[82vw] shrink-0 flex-col justify-center sm:w-[38vw]">
-          <p className="eyebrow !text-gold-300">
+          <p className="eyebrow !text-gold-600">
             <span aria-hidden className="h-px w-8 bg-current" /> Selected work
           </p>
-          <h2 className="mt-5 font-display text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.95] text-cream-50">
-            Little stories, <em className="text-gold-300">told softly.</em>
+          <h2 className="mt-5 font-display text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.95] text-cocoa-900">
+            Little stories, <em className="text-gold-600">told softly.</em>
           </h2>
-          <p className="mt-6 max-w-md text-lg text-cream-300/80">Keep scrolling — every frame is a real session from our {SITE.city} studio.</p>
-          <span className="mt-8 hidden items-center gap-3 text-sm font-bold text-cream-300 sm:flex">
-            <span className="h-px w-16 bg-cream-300/50" /> drag on with your scroll
+          <p className="mt-6 max-w-md text-lg text-cocoa-500/80">Keep scrolling — every frame is a real session from our {SITE.city} studio.</p>
+          <span className="mt-8 hidden items-center gap-3 text-sm font-medium text-cocoa-500 sm:flex">
+            <span className="h-px w-16 bg-gold-400/50" /> drag on with your scroll
           </span>
         </div>
 
@@ -122,24 +122,24 @@ export function HorizontalGallery({ photos, onOpen }: { photos: Photo[]; onOpen:
               <img src={p.src} alt={p.alt} loading="lazy" className="hg-img absolute inset-0 h-full w-[120%] max-w-none object-cover transition-[filter] duration-700 -left-[10%] group-hover:brightness-110" />
             </button>
             <figcaption className="hg-cap mt-4 flex items-baseline justify-between gap-4">
-              <span className="font-display text-2xl italic text-cream-50">{p.caption}</span>
-              <span className="font-display text-sm tabular-nums text-cream-300/60">{String(i + 1).padStart(2, '0')}</span>
+              <span className="font-display text-2xl italic text-cocoa-900">{p.caption}</span>
+              <span className="font-display text-sm tabular-nums text-cocoa-500/60">{String(i + 1).padStart(2, '0')}</span>
             </figcaption>
           </figure>
         ))}
 
         {/* Outro panel */}
         <div className="flex w-[70vw] shrink-0 flex-col items-start justify-center sm:w-[30vw]">
-          <p className="font-hand text-3xl text-gold-300">want to see more?</p>
-          <Link to="/gallery" className="group mt-4 font-display text-5xl leading-tight text-cream-50 sm:text-6xl">
+          <p className="font-hand text-3xl text-gold-600">want to see more?</p>
+          <Link to="/gallery" className="group mt-4 font-display text-5xl leading-tight text-cocoa-900 sm:text-6xl">
             Full gallery <ArrowUpRight className="inline h-10 w-10 transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-2" />
           </Link>
         </div>
       </div>
 
       {motion && (
-        <div className="absolute inset-x-[6vw] bottom-8 h-[2px] bg-cream-100/15">
-          <div ref={bar} className="h-full origin-left scale-x-0 bg-gold-300" />
+        <div className="absolute inset-x-[6vw] bottom-8 h-[2px] bg-black/10">
+          <div ref={bar} className="h-full origin-left scale-x-0 bg-gold-500" />
         </div>
       )}
     </section>
@@ -204,7 +204,7 @@ export function StackedSessions() {
     <section
       ref={root}
       aria-label="Sessions"
-      className={`relative bg-gradient-to-b from-gold-100/70 via-cream-100 to-cream-100 ${
+      className={`lux-ambient relative bg-cream-100 ${
         motion ? 'flex h-[100svh] flex-col overflow-hidden pb-5 pt-20 sm:pb-8 sm:pt-24' : 'section'
       }`}
     >
@@ -219,14 +219,14 @@ export function StackedSessions() {
               className={`stack-card ${motion ? 'absolute inset-x-0 will-change-transform' : 'h-[80svh] max-h-[42rem]'}`}
               style={motion ? { top: i * PEEK, height: `calc(100% - ${(n - 1) * PEEK}px)`, zIndex: i } : undefined}
             >
-              <article className="stack-inner relative grid h-full origin-top [backface-visibility:hidden] grid-rows-[36%_1fr] overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-cocoa-700/5 md:grid-cols-2 md:grid-rows-1 md:rounded-[2.25rem]">
+              <article className="stack-inner relative grid h-full origin-top [backface-visibility:hidden] grid-rows-[36%_1fr] lux-frame overflow-hidden rounded-[2rem] bg-gradient-to-br from-white to-cream-200 shadow-lift md:grid-cols-2 md:grid-rows-1 md:rounded-[2.25rem]">
                 <div className="group relative min-h-0 overflow-hidden">
                   <Visual eager src={s.image} alt={`${s.short} — The Little Bud Photography`} emoji={s.emoji} label={s.image ? undefined : 'photos coming soon'} className="transition-transform duration-[1.2s] group-hover:scale-105" />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-extrabold text-cocoa-700 backdrop-blur">{s.idealAge}</span>
+                  <span className="absolute left-4 top-4 rounded-full bg-ink-900/55 ring-1 ring-white/15 text-ivory-50 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] backdrop-blur">{s.idealAge}</span>
                   <span className="absolute bottom-3 right-4 font-display text-5xl text-white/85 drop-shadow md:hidden">0{i + 1}</span>
                 </div>
                 <div className="flex min-h-0 flex-col justify-center p-5 sm:p-10 lg:p-14">
-                  <span className="hidden font-display text-8xl text-gold-200 md:block">0{i + 1}</span>
+                  <span className="text-outline hidden font-display text-8xl font-light italic md:block">0{i + 1}</span>
                   <h3 className="font-display text-3xl font-medium leading-tight sm:text-5xl md:mt-2">{s.short}</h3>
                   <p className="mt-1 font-hand text-xl text-gold-600 sm:mt-2 sm:text-2xl">{s.tagline}</p>
                   <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-cocoa-500 sm:mt-4 sm:line-clamp-none sm:text-base [@media(max-height:700px)]:hidden">{s.description}</p>
@@ -239,7 +239,7 @@ export function StackedSessions() {
                     </Link>
                   </div>
                 </div>
-                <div aria-hidden className="stack-shade pointer-events-none absolute inset-0 z-10 bg-cocoa-900 opacity-0" />
+                <div aria-hidden className="stack-shade pointer-events-none absolute inset-0 z-10 bg-ink-900 opacity-0" />
               </article>
             </div>
           ))}

@@ -296,7 +296,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
     ));
 
   return (
-    <section ref={root} className="relative h-[100svh] overflow-hidden bg-cocoa-900" aria-labelledby="hero-title">
+    <section ref={root} className="relative h-[100svh] overflow-hidden bg-ink-900" aria-labelledby="hero-title">
       {/* Video canvas */}
       <canvas
         ref={canvas}
@@ -309,12 +309,12 @@ export function HeroVideo({ ready }: { ready: boolean }) {
       {/* Legibility shades */}
       <div
         aria-hidden
-        className="hv-shade pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(35,25,21,.05)_0%,rgba(35,25,21,.45)_100%)]"
+        className="hv-shade pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,.05)_0%,rgba(0,0,0,.55)_100%)]"
       />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-cocoa-900/50 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink-900/50 to-transparent" />
       <div
         aria-hidden
-        className="hv-end-shade pointer-events-none absolute inset-0 bg-gradient-to-t from-cocoa-900/80 via-cocoa-900/20 to-transparent opacity-0 sm:bg-gradient-to-r sm:from-cocoa-900/75 sm:via-cocoa-900/25"
+        className="hv-end-shade pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/20 to-transparent opacity-0 sm:bg-gradient-to-r sm:from-ink-900/75 sm:via-ink-900/25"
       />
 
       {/* Viewfinder frame */}
@@ -323,7 +323,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
         <span className="vf-corner right-0 top-0 rounded-tr-xl border-r-2 border-t-2" />
         <span className="vf-corner bottom-0 left-0 rounded-bl-xl border-b-2 border-l-2" />
         <span className="vf-corner bottom-0 right-0 rounded-br-xl border-b-2 border-r-2" />
-        <div className="hv-pop absolute left-5 top-4 flex items-center gap-2 font-sans text-[11px] font-extrabold uppercase tracking-[.2em] text-white/90">
+        <div className="hv-pop absolute left-5 top-4 flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[.2em] text-white/90">
           <span className="vf-blink h-2 w-2 rounded-full bg-[#ff4d4d] shadow-[0_0_10px_#ff4d4d]" /> Rec
           <span ref={timecode} className="ml-2 hidden font-mono tracking-normal text-white/75 sm:inline">
             00:00:00:00
@@ -343,7 +343,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
       {/* Title inside the picture */}
       <div className="pointer-events-none absolute inset-x-0 top-[17svh] z-20 text-center sm:top-1/2 sm:-translate-y-[58%]">
         <div className="hv-title">
-          <p className="hv-pop hero-title-glow font-hand text-2xl text-gold-100 sm:text-3xl">newborn &amp; baby photography · {SITE.city}</p>
+          <p className="hv-pop hero-title-glow font-hand text-2xl text-gold-300 sm:text-3xl">newborn &amp; baby photography · {SITE.city}</p>
           <h1 id="hero-title" className="hero-title-glow mt-1 font-display font-light leading-[0.82] tracking-[-0.04em] text-white">
             <span className="sr-only">The Little Bud Photography — newborn and baby photographer in {SITE.city}</span>
             <span aria-hidden className="line-mask block text-[clamp(4.6rem,22vw,16rem)]">
@@ -351,7 +351,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
             </span>
             <span
               aria-hidden
-              className="line-mask -mt-[0.06em] block text-[clamp(4.6rem,22vw,16rem)] italic text-gold-200 [font-variation-settings:'SOFT'_0,'WONK'_0] font-light"
+              className="line-mask -mt-[0.06em] block text-[clamp(4.6rem,22vw,16rem)] italic text-gold-300 [font-variation-settings:'SOFT'_0,'WONK'_0] font-light"
             >
               {chars('bud')}
             </span>
@@ -361,36 +361,36 @@ export function HeroVideo({ ready }: { ready: boolean }) {
 
       {/* Middle caption */}
       <div className="hv-mid pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-[7vw] sm:right-auto sm:max-w-xl sm:px-0 sm:text-left">
-        <p className="hero-title-glow font-hand text-3xl text-gold-100">behind every frame</p>
+        <p className="hero-title-glow font-hand text-3xl text-gold-300">behind every frame</p>
         <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
-          patience, warmth <em className="text-gold-200">&amp; a lot of love.</em>
+          patience, warmth <em className="text-gold-300">&amp; a lot of love.</em>
         </p>
       </div>
 
       {/* Second caption */}
       <div className="hv-mid2 pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-auto sm:right-[7vw] sm:max-w-xl sm:px-0 sm:text-right">
-        <p className="hero-title-glow font-hand text-3xl text-gold-100">gentle &amp; baby-led</p>
+        <p className="hero-title-glow font-hand text-3xl text-gold-300">gentle &amp; baby-led</p>
         <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
-          every smile, <em className="text-gold-200">at their own pace.</em>
+          every smile, <em className="text-gold-300">at their own pace.</em>
         </p>
       </div>
 
       {/* End caption */}
       <div className="absolute inset-x-0 bottom-0 z-20 px-7 pb-20 motion-reduce:hidden text-center sm:bottom-[12svh] sm:left-[7vw] sm:right-auto sm:max-w-2xl sm:px-0 sm:pb-0 sm:text-left">
-        <p className="hv-end-fade invisible font-hand text-3xl text-gold-100 opacity-0">every tiny moment, forever</p>
+        <p className="hv-end-fade invisible font-hand text-3xl text-gold-300 opacity-0">every tiny moment, forever</p>
         <h2 className="mt-1 font-display text-[clamp(2.6rem,6.5vw,6rem)] font-light leading-[0.95] tracking-[-0.035em] text-white">
           <span className="line-mask block">
             <span className="hv-end-line block">Celebrating childhood</span>
           </span>
           <span className="line-mask block">
-            <em className="hv-end-line block text-gold-200">in photographs.</em>
+            <em className="hv-end-line block text-gold-300">in photographs.</em>
           </span>
         </h2>
         <div className="hv-end-fade invisible mt-7 flex justify-center gap-2 opacity-0 sm:justify-start sm:gap-3">
           <a href={waLink()} target="_blank" rel="noopener" className="btn-primary !px-6 !py-3">
             <WhatsAppIcon className="h-4 w-4" /> Book a shoot
           </a>
-          <Link to="/catalogue" className="btn-ghost group !bg-white/90 !px-6 !py-3">
+          <Link to="/catalogue" className="btn-ghost group !border-white/30 !bg-ink-900/35 !px-6 !py-3 !text-ivory-50 backdrop-blur-md hover:!border-gold-300 hover:!text-gold-300">
             Catalogue <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
@@ -403,11 +403,11 @@ export function HeroVideo({ ready }: { ready: boolean }) {
             <a href={waLink()} target="_blank" rel="noopener" className="btn-primary !px-6 !py-3">
               <WhatsAppIcon className="h-4 w-4" /> Book a shoot
             </a>
-            <Link to="/catalogue" className="btn-ghost !bg-white/90 !px-6 !py-3">
+            <Link to="/catalogue" className="btn-ghost !border-white/30 !bg-ink-900/35 !px-6 !py-3 !text-ivory-50 backdrop-blur-md">
               Catalogue
             </Link>
           </div>
-          <span className="hv-pop flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.3em] text-white/85">
+          <span className="hv-pop flex items-center gap-2 text-[11px] font-medium uppercase tracking-[.3em] text-white/85">
             Scroll to play <ArrowDown className="h-4 w-4 animate-bounce" />
           </span>
         </div>

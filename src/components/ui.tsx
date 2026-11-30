@@ -104,24 +104,24 @@ export function PageHero({
 export function Blobs({ variant = 'default' }: { variant?: 'default' | 'warm' }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
-      <div className="absolute -right-24 -top-24 h-[28rem] w-[28rem] animate-blob bg-gold-200/60 blur-3xl" />
-      <div className="absolute -left-32 top-40 h-[22rem] w-[22rem] animate-blob bg-gold-200/60 blur-3xl [animation-delay:-4s]" />
+      <div className="absolute -right-24 -top-24 h-[28rem] w-[28rem] animate-blob bg-gold-400/[0.07] blur-3xl" />
+      <div className="absolute -left-32 top-40 h-[22rem] w-[22rem] animate-blob bg-gold-400/[0.07] blur-3xl [animation-delay:-4s]" />
       {variant === 'default' && (
-        <div className="absolute bottom-0 right-1/3 h-72 w-72 animate-blob bg-taupe-200/60 blur-3xl [animation-delay:-8s]" />
+        <div className="absolute bottom-0 right-1/3 h-72 w-72 animate-blob bg-gold-300/[0.04] blur-3xl [animation-delay:-8s]" />
       )}
     </div>
   );
 }
 
 /* ---------- Infinite marquee ---------- */
-export function Marquee({ items, className = '' }: { items: string[]; className?: string }) {
+export function Marquee({ items, className = '', outline = false }: { items: string[]; className?: string; outline?: boolean }) {
   const row = [...items, ...items];
   return (
     <div className={`group relative flex overflow-hidden ${className}`} aria-hidden>
-      <div className="flex w-max shrink-0 animate-marquee items-center gap-10 pr-10 group-hover:[animation-play-state:paused]">
+      <div className="flex w-max shrink-0 animate-marquee items-center gap-10 pr-10 group-hover:[animation-play-state:paused]" style={outline ? { animationDuration: '60s' } : undefined}>
         {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-3xl italic md:text-5xl">
-            {t}
+          <span key={i} className={`flex items-center gap-10 whitespace-nowrap font-display italic ${outline ? 'text-[clamp(3.5rem,9vw,8.5rem)] font-light leading-none tracking-[-0.03em]' : 'text-3xl md:text-5xl'}`}>
+            <span className={outline ? 'mq-word' : undefined}>{t}</span>
             <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-gold-400" />
           </span>
         ))}

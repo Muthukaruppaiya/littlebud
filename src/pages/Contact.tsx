@@ -116,7 +116,7 @@ export function Contact() {
                 </div>
 
                 <fieldset>
-                  <legend className="mb-3 text-sm font-extrabold text-cocoa-700">Which session?</legend>
+                  <legend className="mb-3 text-sm font-medium text-cocoa-700">Which session?</legend>
                   <div className="flex flex-wrap gap-2">
                     {SESSIONS.map((s) => (
                       <button
@@ -124,8 +124,8 @@ export function Contact() {
                         type="button"
                         onClick={() => set('session', s.short)}
                         aria-pressed={f.session === s.short}
-                        className={`rounded-full px-4 py-2.5 text-sm font-bold ring-2 transition-all duration-300 ${
-                          f.session === s.short ? 'bg-gold-500 text-white ring-gold-500' : 'bg-cream-50 text-cocoa-600 ring-cream-300 hover:ring-gold-200'
+                        className={`rounded-full px-4 py-2.5 text-sm font-medium ring-2 transition-all duration-300 ${
+                          f.session === s.short ? 'bg-gold-500 text-ink-900 ring-gold-500' : 'bg-cream-50 text-cocoa-600 ring-cream-300 hover:ring-gold-200'
                         }`}
                       >
                         {s.name}
@@ -135,7 +135,7 @@ export function Contact() {
                 </fieldset>
 
                 <fieldset>
-                  <legend className="mb-3 text-sm font-extrabold text-cocoa-700">Where are you in your journey?</legend>
+                  <legend className="mb-3 text-sm font-medium text-cocoa-700">Where are you in your journey?</legend>
                   <div className="grid grid-cols-3 gap-2 rounded-2xl bg-cream-200 p-1.5">
                     {(
                       [
@@ -149,7 +149,7 @@ export function Contact() {
                         type="button"
                         onClick={() => set('stage', v)}
                         aria-pressed={f.stage === v}
-                        className={`rounded-xl px-2 py-2.5 text-sm font-bold transition-all ${f.stage === v ? 'bg-white text-gold-600 shadow-soft' : 'text-cocoa-500'}`}
+                        className={`rounded-xl px-2 py-2.5 text-sm font-medium transition-all ${f.stage === v ? 'bg-cream-200 text-gold-600 shadow-soft' : 'text-cocoa-500'}`}
                       >
                         {l}
                       </button>
@@ -184,10 +184,10 @@ export function Contact() {
           {/* Contact details */}
           <div className="space-y-5">
             <Reveal delay={100} className="card space-y-1 p-3">
-              <ContactRow href={waLink()} icon={<WhatsAppIcon className="h-5 w-5" />} tint="bg-gold-100 text-[#7A5E33]" label="WhatsApp" value={SITE.phoneDisplay} external />
+              <ContactRow href={waLink()} icon={<WhatsAppIcon className="h-5 w-5" />} tint="bg-gold-100 text-gold-500" label="WhatsApp" value={SITE.phoneDisplay} external />
               <ContactRow href={SITE.phoneHref} icon={<Phone className="h-5 w-5" />} tint="bg-gold-100 text-gold-600" label="Call us" value={SITE.phoneDisplay} />
-              <ContactRow href={SITE.catalogueUrl} icon={<ShoppingBag className="h-5 w-5" />} tint="bg-gold-100 text-[#7A5E33]" label="Packages & prices" value="WhatsApp catalogue" external />
-              <ContactRow href={SITE.instagramUrl} icon={<InstagramIcon className="h-5 w-5" />} tint="bg-cream-100 text-[#6B5D52]" label="Instagram" value={SITE.instagramHandle} external />
+              <ContactRow href={SITE.catalogueUrl} icon={<ShoppingBag className="h-5 w-5" />} tint="bg-gold-100 text-gold-500" label="Packages & prices" value="WhatsApp catalogue" external />
+              <ContactRow href={SITE.instagramUrl} icon={<InstagramIcon className="h-5 w-5" />} tint="bg-cream-100 text-taupe-500" label="Instagram" value={SITE.instagramHandle} external />
             </Reveal>
 
             <Reveal delay={200} className="card overflow-hidden">
@@ -221,7 +221,7 @@ export function Contact() {
 function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-sm font-extrabold text-cocoa-700">{label}</span>
+      <span className="mb-2 block text-sm font-medium text-cocoa-700">{label}</span>
       {children}
       {error && <span className="mt-1.5 block text-sm font-semibold text-gold-600" role="alert">{error}</span>}
     </label>
@@ -237,8 +237,8 @@ function ContactRow({ href, icon, tint, label, value, external }: { href: string
     >
       <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${tint}`}>{icon}</span>
       <span>
-        <span className="block text-xs font-extrabold uppercase tracking-[.14em] text-cocoa-400">{label}</span>
-        <span className="font-bold text-cocoa-700">{value}</span>
+        <span className="block text-xs font-medium uppercase tracking-[.14em] text-cocoa-400">{label}</span>
+        <span className="font-medium text-cocoa-700">{value}</span>
       </span>
     </a>
   );

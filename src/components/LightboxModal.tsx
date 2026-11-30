@@ -52,7 +52,7 @@ export function LightboxModal({ photos, index, onChange }: Props) {
       aria-modal="true"
       aria-label={photo.alt}
       data-lenis-prevent
-      className="fixed inset-0 z-[80] flex flex-col bg-cocoa-900/95 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-[80] flex flex-col bg-ink-900/95 backdrop-blur-md animate-fade-in"
       onClick={() => onChange(null)}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
@@ -62,8 +62,8 @@ export function LightboxModal({ photos, index, onChange }: Props) {
         touchX.current = null;
       }}
     >
-      <div className="flex items-center justify-between p-4 text-cream-100 sm:p-6" onClick={(e) => e.stopPropagation()}>
-        <span className="text-sm font-bold tabular-nums tracking-widest">
+      <div className="flex items-center justify-between p-4 text-ivory-100 sm:p-6" onClick={(e) => e.stopPropagation()}>
+        <span className="text-sm font-medium tabular-nums tracking-widest">
           {String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
         </span>
         <button
@@ -118,8 +118,8 @@ export function LightboxModal({ photos, index, onChange }: Props) {
       <div className="p-4 sm:p-6" onClick={(e) => e.stopPropagation()}>
         <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="text-center sm:text-left">
-            {photo.caption && <p className="font-display text-2xl italic text-cream-50">{photo.caption}</p>}
-            <p className="text-sm text-cream-300/80">{photo.alt}</p>
+            {photo.caption && <p className="font-display text-2xl italic text-ivory-50">{photo.caption}</p>}
+            <p className="text-sm text-ivory-300/80">{photo.alt}</p>
           </div>
           <a
             href={waLink(`Hi Chandini! I loved the "${photo.caption ?? 'photo'}" shot on your website. Can you share details for a similar session?`)}
