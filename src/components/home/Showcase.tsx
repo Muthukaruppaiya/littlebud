@@ -4,7 +4,20 @@ import { ArrowUpRight } from 'lucide-react';
 import { gsap, reducedMotion } from '../../lib/smooth';
 import { FEATURE, PHOTOS } from '../../data/photos';
 
-const finePointer = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+/** True on a desktop-sized screen with a mouse. Re-evaluated live, so a phone,
+ *  a tablet or a resized window always gets the touch-friendly version. */
+const HOVER_QUERY = '(hover: hover) and (pointer: fine) and (min-width: 768px)';
+function useHoverDesktop() {
+  const [on, setOn] = useState(() => typeof window !== 'undefined' && window.matchMedia(HOVER_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(HOVER_QUERY);
+    const update = () => setOn(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return on;
+}
 
 /* ════════════════════════════════════════════════════════════════════════
    Frame reveal: a small framed photo opens up to fill the whole screen while
@@ -29,22 +42,26 @@ export function FrameReveal({
   useLayoutEffect(() => {
     if (!motion || !root.current) return;
     const ctx = gsap.context(() => {
-      const mobile = window.innerWidth < 768;
+      // Start size is a function so it is recalculated when the screen is resized
+      const start = () =>
+        window.innerWidth < 768 ? 'inset(24% 16% 24% 16% round 22px)' : 'inset(22% 37% 22% 37% round 28px)';
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: { trigger: root.current, start: 'top top', end: '+=140%', pin: true, scrub: 0.6, invalidateOnRefresh: true },
       });
       tl.fromTo(
         '.fr-frame',
-        { clipPath: mobile ? 'inset(26% 18% 26% 18% round 22px)' : 'inset(22% 37% 22% 37% round 28px)' },
-        { clipPath: mobile ? 'inset(0% 0% 0% 0% round 0px)' : 'inset(5% 22% 5% 22% round 28px)', duration: 1 },
+        { clipPath: start },
+        // Opens fully, edge to edge, then holds while the caption appears
+        { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 0.8 },
         0,
       )
-        .fromTo('.fr-img', { scale: 1.35 }, { scale: 1, duration: 1 }, 0)
+        .fromTo('.fr-img', { scale: 1.35 }, { scale: 1, duration: 0.8 }, 0)
         .to('.fr-left', { xPercent: -120, opacity: 0, duration: 0.8 }, 0)
         .to('.fr-right', { xPercent: 120, opacity: 0, duration: 0.8 }, 0)
-        .fromTo('.fr-shade', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7)
-        .fromTo('.fr-cap', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0.75);
+        .fromTo('.fr-shade', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.65)
+        .fromTo('.fr-cap', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0.7)
+        .to({}, { duration: 0.2 });
     }, root);
     return () => ctx.revert();
   }, [motion]);
@@ -93,7 +110,19 @@ export function CollectionIndex() {
   const root = useRef<HTMLElement>(null);
   const preview = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<number | null>(null);
-  const [fine] = useState(finePointer);
+  const fine = useHoverDesktop();
+
+  // Touch / small screens: the row passing through the middle of the screen lights up
+  useEffect(() => {
+    if (fine || !root.current) return;
+    const rows = Array.from(root.current.querySelectorAll<HTMLElement>('[data-row]'));
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.row))),
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    rows.forEach((r) => io.observe(r));
+    return () => io.disconnect();
+  }, [fine]);
 
   useEffect(() => {
     if (!fine || !root.current || !preview.current) return;
@@ -114,31 +143,39 @@ export function CollectionIndex() {
   }, [fine]);
 
   return (
-    <section ref={root} className="section relative" onPointerLeave={() => setActive(null)}>
+    <section ref={root} className="section relative" onPointerLeave={() => fine && setActive(null)}>
       <div className="container-x">
         <p className="eyebrow">
           <span aria-hidden className="h-px w-8 bg-current" /> The collections
         </p>
         <ul className="mt-10 border-t border-black/10">
           {COLLECTIONS.map((c, i) => (
-            <li key={c.title} className="border-b border-black/10">
+            <li key={c.title} data-row={i} className="border-b border-black/10">
               <Link
                 to="/gallery"
-                onPointerEnter={() => setActive(i)}
+                onPointerEnter={() => fine && setActive(i)}
                 onFocus={() => setActive(i)}
-                className="group relative flex items-center gap-6 py-6 md:py-8"
+                className="group relative flex items-center gap-4 py-5 sm:gap-6 md:py-8"
               >
-                <span className="w-10 font-display text-sm tabular-nums text-cocoa-400">0{i + 1}</span>
+                <span className="w-7 shrink-0 font-display text-sm tabular-nums text-cocoa-400 sm:w-10">0{i + 1}</span>
                 <span
-                  className={`font-display text-[clamp(2.4rem,7vw,6.5rem)] font-light leading-none tracking-[-0.035em] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] ${
-                    active === i ? 'translate-x-4 italic text-gold-600' : active === null ? 'text-cocoa-900' : 'text-cocoa-300'
+                  className={`min-w-0 font-display text-[clamp(2.1rem,7vw,6.5rem)] font-light leading-none tracking-[-0.035em] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] ${
+                    active === i ? 'translate-x-2 italic text-gold-600 sm:translate-x-4' : active === null ? 'text-cocoa-900' : 'text-cocoa-300'
                   }`}
                 >
                   {c.title}
                 </span>
                 <span className="ml-auto hidden text-[11px] uppercase tracking-[0.28em] text-cocoa-400 sm:block">{c.note}</span>
-                {!fine && <img src={c.src} alt="" loading="lazy" className="ml-auto h-16 w-14 shrink-0 rounded-xl object-cover sm:ml-0" />}
-                <ArrowUpRight className="h-6 w-6 shrink-0 text-cocoa-400 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-gold-600" />
+                {!fine && (
+                  <span
+                    className={`ml-auto shrink-0 overflow-hidden rounded-2xl shadow-soft transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] sm:ml-0 ${
+                      active === i ? 'h-24 w-20 rotate-[-4deg] opacity-100' : 'h-14 w-12 opacity-60'
+                    }`}
+                  >
+                    <img src={c.src} alt="" loading="lazy" className="h-full w-full object-cover" />
+                  </span>
+                )}
+                <ArrowUpRight className="hidden h-6 w-6 shrink-0 sm:block text-cocoa-400 transition-all duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-gold-600" />
               </Link>
             </li>
           ))}
@@ -181,7 +218,7 @@ const POOL = 10;
 
 export function ImageTrail() {
   const root = useRef<HTMLElement>(null);
-  const [fine] = useState(finePointer);
+  const fine = useHoverDesktop();
   const [motion] = useState(() => !reducedMotion());
 
   useEffect(() => {
