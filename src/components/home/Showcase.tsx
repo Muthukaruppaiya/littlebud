@@ -241,35 +241,35 @@ export function ImageTrail() {
         .to(img, { opacity: 0, scale: 0.85, y: y + 60, duration: 0.9, ease: 'power2.in' }, 0.75);
     };
 
-    if (fine) {
-      const move = (e: PointerEvent) => {
-        const r = el.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        if (Math.hypot(x - last.x, y - last.y) < 110) return;
-        last = { x, y };
-        spawn(x, y);
-      };
-      el.addEventListener('pointermove', move);
-      return () => el.removeEventListener('pointermove', move);
-    }
-
-    // Touch: a gentle self-playing trail while the section is on screen
-    let timer = 0;
-    const io = new IntersectionObserver(([entry]) => {
-      clearInterval(timer);
-      if (entry.isIntersecting)
-        timer = window.setInterval(() => {
-          const r = el.getBoundingClientRect();
-          spawn(gsap.utils.random(r.width * 0.2, r.width * 0.8), gsap.utils.random(r.height * 0.25, r.height * 0.75));
-        }, 650);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      clearInterval(timer);
+    // Photos appear only where the pointer is: the mouse on a computer, the finger on
+    // a phone (a tap drops one; dragging or scrolling over the section leaves a trail)
+    const at = (clientX: number, clientY: number, gap: number) => {
+      const r = el.getBoundingClientRect();
+      const x = clientX - r.left;
+      const y = clientY - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+      if (Math.hypot(x - last.x, y - last.y) < gap) return;
+      last = { x, y };
+      spawn(x, y);
     };
-  }, [fine, motion]);
+    const mouse = (e: PointerEvent) => e.pointerType !== 'touch' && at(e.clientX, e.clientY, 110);
+    const touch = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) at(t.clientX, t.clientY, 70);
+    };
+    const touchStart = (e: TouchEvent) => {
+      last = { x: -999, y: -999 };
+      touch(e);
+    };
+    el.addEventListener('pointermove', mouse);
+    el.addEventListener('touchstart', touchStart, { passive: true });
+    el.addEventListener('touchmove', touch, { passive: true });
+    return () => {
+      el.removeEventListener('pointermove', mouse);
+      el.removeEventListener('touchstart', touchStart);
+      el.removeEventListener('touchmove', touch);
+    };
+  }, [motion]);
 
   return (
     <section ref={root} className="relative grid min-h-[85svh] place-items-center overflow-hidden border-y border-black/[0.06] bg-cream-50">
@@ -277,7 +277,7 @@ export function ImageTrail() {
         <img key={i} aria-hidden alt="" className="trail-img pointer-events-none absolute left-0 top-0 h-56 w-44 rounded-2xl object-cover opacity-0 shadow-lift sm:h-72 sm:w-56" />
       ))}
       <div className="pointer-events-none relative px-6 text-center mix-blend-difference" style={{ zIndex: 100000 }}>
-        <p className="text-[11px] uppercase tracking-[0.34em] text-white/80">{fine ? 'move your cursor' : 'every tiny moment'}</p>
+        <p className="text-[11px] uppercase tracking-[0.34em] text-white/80">{fine ? 'move your cursor' : 'touch & drag'}</p>
         <h2 className="mt-5 font-display text-[clamp(3rem,9vw,9rem)] font-light leading-[0.92] tracking-[-0.04em] !text-white">
           Every tiny
           <br />
