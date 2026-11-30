@@ -9,6 +9,9 @@ const KEY = 'littlebud-intro-seen';
 export function Preloader({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [n, setN] = useState(0);
+  // Once the curtain has lifted the overlay is removed entirely; left mounted, its
+  // invisible full-screen layer would swallow every hover and click on the page
+  const [gone, setGone] = useState(false);
   const [show] = useState(() => {
     try {
       return !sessionStorage.getItem(KEY) && !reducedMotion();
@@ -32,6 +35,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       const tl = gsap.timeline({
         onComplete: () => {
           lockScroll(false);
+          setGone(true);
           onDone();
         },
       });
@@ -39,6 +43,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         .from('.pl-word', { yPercent: 110, stagger: 0.08, duration: 0.8, ease: 'power4.out' }, '-=0.4')
         .to(counter, { v: 100, duration: 1.4, ease: 'power2.inOut', onUpdate: () => setN(Math.round(counter.v)) }, '<')
         .to('.pl-inner', { y: -40, opacity: 0, duration: 0.5, ease: 'power2.in' })
+        .set(root.current, { pointerEvents: 'none' })
         .to('.pl-panel', { yPercent: -100, stagger: 0.07, duration: 0.9, ease: 'power4.inOut' }, '-=0.2');
     }, root);
     return () => {
@@ -47,7 +52,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     };
   }, [show, onDone]);
 
-  if (!show) return null;
+  if (!show || gone) return null;
   return (
     <div ref={root} className="fixed inset-0 z-[200]" aria-hidden>
       <div className="absolute inset-0 flex">
