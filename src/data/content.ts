@@ -61,17 +61,3 @@ export const FAQS: Faq[] = [
     a: 'Every image is hand-edited with care. We’ll share your delivery timeline when you book, and you’ll usually get a sneak peek first!',
   },
 ];
-
-export const PROCESS = [
-  { title: 'Say hello', text: 'Message us on WhatsApp or fill the booking form with your due date or baby’s age.' },
-  { title: 'Plan together', text: 'Pick a package from our catalogue, choose themes, colours and outfits.' },
-  { title: 'Shoot day', text: 'Relax in our warm studio while we go at baby’s pace — feeds and cuddles included.' },
-  { title: 'Fall in love', text: 'Receive your hand-edited images, ready to print, frame and treasure.' },
-];
-
-export const PROMISES = [
-  { title: 'Baby-safe always', text: 'Gentle handling, sanitised props and a warm studio. No pose is ever forced.' },
-  { title: 'Professionally trained', text: 'Trained in newborn posing & safety by Mommy Shots by Amrita.' },
-  { title: 'Everything provided', text: 'Wraps, outfits, gowns and props — just bring baby and yourselves.' },
-  { title: 'Baby-led pace', text: 'Feeding, soothing and cuddle breaks whenever baby needs them.' },
-];

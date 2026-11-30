@@ -33,7 +33,7 @@ export const SESSIONS: Session[] = [
     image: photo('sleeping'),
     emoji: '👶',
     icon: 'baby',
-    tint: { bg: 'bg-blush-100', text: 'text-blush-600', ring: 'ring-blush-200', soft: 'from-blush-100' },
+    tint: { bg: 'bg-gold-100', text: 'text-gold-600', ring: 'ring-gold-200', soft: 'from-gold-100' },
   },
   {
     id: 'maternity',
@@ -58,7 +58,7 @@ export const SESSIONS: Session[] = [
     image: undefined, // add a maternity photo, e.g. photo('maternity-01')
     emoji: '🤰',
     icon: 'heart',
-    tint: { bg: 'bg-sky-100', text: 'text-[#4F7EA0]', ring: 'ring-sky-200', soft: 'from-sky-100' },
+    tint: { bg: 'bg-cream-100', text: 'text-[#6B5D52]', ring: 'ring-cream-200', soft: 'from-cream-100' },
   },
   {
     id: 'milestone',
@@ -83,7 +83,7 @@ export const SESSIONS: Session[] = [
     image: photo('floral-basket'),
     emoji: '🌸',
     icon: 'sparkles',
-    tint: { bg: 'bg-butter-100', text: 'text-[#B98A1F]', ring: 'ring-butter-200', soft: 'from-butter-100' },
+    tint: { bg: 'bg-gold-100', text: 'text-[#7A5E33]', ring: 'ring-gold-200', soft: 'from-gold-100' },
   },
   {
     id: 'cakesmash',
@@ -108,7 +108,7 @@ export const SESSIONS: Session[] = [
     image: undefined, // add a cake smash photo
     emoji: '🎂',
     icon: 'cake',
-    tint: { bg: 'bg-blush-100', text: 'text-blush-500', ring: 'ring-blush-200', soft: 'from-blush-100' },
+    tint: { bg: 'bg-gold-100', text: 'text-gold-500', ring: 'ring-gold-200', soft: 'from-gold-100' },
   },
   {
     id: 'family',
@@ -133,6 +133,6 @@ export const SESSIONS: Session[] = [
     image: photo('family-smile'),
     emoji: '👨‍👩‍👧',
     icon: 'users',
-    tint: { bg: 'bg-sage-100', text: 'text-sage-600', ring: 'ring-sage-200', soft: 'from-sage-100' },
+    tint: { bg: 'bg-taupe-100', text: 'text-taupe-600', ring: 'ring-taupe-200', soft: 'from-taupe-100' },
   },
 ];

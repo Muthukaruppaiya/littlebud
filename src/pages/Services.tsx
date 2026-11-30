@@ -117,7 +117,7 @@ export function Services() {
               </div>
 
               <div>
-                <Reveal as="p" className="font-hand text-2xl text-blush-500">
+                <Reveal as="p" className="font-hand text-2xl text-gold-500">
                   0{i + 1} — {s.tagline}
                 </Reveal>
                 <Reveal as="h2" delay={80} className="mt-2 text-4xl font-medium sm:text-5xl">
@@ -136,7 +136,7 @@ export function Services() {
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {s.includes.map((x) => (
                       <li key={x} className="flex gap-3 text-[15px] font-semibold text-cocoa-600">
-                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-sage-100 text-sage-600">
+                        <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-taupe-100 text-taupe-600">
                           <Check className="h-3.5 w-3.5" strokeWidth={3} />
                         </span>
                         {x}
@@ -145,8 +145,8 @@ export function Services() {
                   </ul>
                 </Reveal>
 
-                <Reveal delay={320} className="mt-4 rounded-3xl bg-butter-100/70 p-6">
-                  <h3 className="flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-[.16em] text-[#9a7414]">
+                <Reveal delay={320} className="mt-4 rounded-3xl bg-gold-100/70 p-6">
+                  <h3 className="flex items-center gap-2 font-sans text-sm font-extrabold uppercase tracking-[.16em] text-[#7A5E33]">
                     <Lightbulb className="h-4 w-4" /> Good to know
                   </h3>
                   <ul className="mt-3 space-y-2 text-[15px] text-cocoa-600">
@@ -177,8 +177,8 @@ export function Services() {
 
       {/* Catalogue callout */}
       <section className="container-x">
-        <Reveal className="flex flex-col items-center gap-6 rounded-5xl bg-sage-100 p-8 text-center md:flex-row md:p-12 md:text-left">
-          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl bg-white text-sage-600 shadow-soft">
+        <Reveal className="flex flex-col items-center gap-6 rounded-5xl bg-taupe-100 p-8 text-center md:flex-row md:p-12 md:text-left">
+          <span className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl bg-white text-taupe-600 shadow-soft">
             <ShoppingBag className="h-9 w-9" />
           </span>
           <div className="flex-1">

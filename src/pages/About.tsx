@@ -59,12 +59,12 @@ export function About() {
             <div className="img-curtain aspect-square overflow-hidden rounded-[2rem] shadow-soft" style={{ '--d': '350ms' } as CSSProperties}>
               <img src={img(PHOTOS[7].src, 500)} alt={PHOTOS[7].alt} loading="lazy" className="h-full w-full object-cover" />
             </div>
-            <Star className="absolute -right-4 -top-4 h-10 w-10 animate-float text-butter-300" />
+            <Star className="absolute -right-4 -top-4 h-10 w-10 animate-float text-gold-300" />
           </div>
 
           <div className="space-y-5 text-lg leading-relaxed text-cocoa-500">
             <Reveal as="h2" className="text-4xl font-medium leading-tight sm:text-5xl">
-              Little buds bloom <span className="italic text-blush-500">so fast</span>
+              Little buds bloom <span className="italic text-gold-500">so fast</span>
             </Reveal>
             <Reveal as="p" delay={100}>
               The first curled-up days, the wobbly first sit, the joyful mess of a first birthday — they pass in the blink of an eye. The Little Bud
@@ -82,7 +82,7 @@ export function About() {
               My style is soft, warm and timeless — gentle colours, natural expressions and lots of tiny details, so your photos look just as lovely
               on your wall in twenty years as they do today.
             </Reveal>
-            <Reveal delay={340} as="p" className="font-hand text-3xl text-blush-500">
+            <Reveal delay={340} as="p" className="font-hand text-3xl text-gold-500">
               — {SITE.photographer}
             </Reveal>
             <Reveal delay={400} className="flex flex-wrap gap-3 pt-2">
@@ -104,7 +104,7 @@ export function About() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SAFETY.map(({ I, title, text }, i) => (
               <Reveal key={title} delay={i * 80} className="group rounded-4xl bg-cream-50 p-7 ring-1 ring-cocoa-700/5 transition-all duration-500 hover:-translate-y-1.5 hover:bg-white hover:shadow-lift">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-blush-100 text-blush-600 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold-100 text-gold-600 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                   <I className="h-6 w-6" />
                 </span>
                 <h3 className="mt-5 text-2xl font-medium">{title}</h3>
@@ -117,7 +117,7 @@ export function About() {
 
       {/* Numbers */}
       <section className="container-x section">
-        <Reveal className="grid grid-cols-2 gap-y-10 rounded-5xl bg-butter-100 px-6 py-14 md:grid-cols-4">
+        <Reveal className="grid grid-cols-2 gap-y-10 rounded-5xl bg-gold-100 px-6 py-14 md:grid-cols-4">
           <Stat end={13.4} decimals={1} suffix="K" label="Instagram followers" />
           <Stat end={5} label="Session types" />
           <Stat end={SITE.areas.length} label="Towns served" />
@@ -134,7 +134,7 @@ export function About() {
           </p>
           <ul className="mt-7 flex flex-wrap justify-center gap-2">
             {SITE.areas.map((a) => (
-              <li key={a} className="rounded-full bg-sage-100 px-4 py-2 text-sm font-bold text-sage-600">
+              <li key={a} className="rounded-full bg-taupe-100 px-4 py-2 text-sm font-bold text-taupe-600">
                 {a}
               </li>
             ))}

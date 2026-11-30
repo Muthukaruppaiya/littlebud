@@ -44,16 +44,18 @@ npm run preview   # preview the production build
 
 ### Hero video
 The home hero plays `public/video/*.mp4` frame by frame as you scroll, drawn on a canvas from pre-extracted WebP stills:
-- `public/hero-frames/m/`: 720×1280 portrait frames for phones (~2.1 MB)
-- `public/hero-frames/d/`: 1600×900 landscape frames for desktop (~2.2 MB). Each has a sharp centre and soft blurred edges, because the source clip is portrait.
+- `public/hero-frames/m/`: portrait frames for phones (1080×1920 recommended)
+- `public/hero-frames/d/`: landscape frames for desktop (1920×1080 recommended). Each has a sharp centre and soft blurred edges, because the source clip is portrait.
 
-On desktop, each mouse-wheel or trackpad scroll glides smoothly to the next stop (`STOPS` and `GLIDE` in `HeroVideo.tsx`): three scrolls play the whole clip and the fourth moves on to the page. Phones use normal touch scrolling over a shorter distance.
+On desktop, each mouse-wheel or trackpad scroll glides smoothly to the next stop (`STOP_FRAMES` and `GLIDE` in `HeroVideo.tsx`): three scrolls play the whole clip and the fourth moves on to the page. Phones use normal touch scrolling over a shorter distance.
 
-To swap in a new clip, re-extract both sets and update `FRAME_COUNT` in `src/components/home/HeroVideo.tsx`:
+The Sessions section below it works the same way: the section pins, and each scroll (or one swipe on phones) slides the next session card up over the last. Both use `addStepScroll` in `src/lib/smooth.ts`.
+
+To swap in a new clip, re-extract both sets and update `FRAME_COUNT` and `STOP_FRAMES` (pick sharp frames, not motion-blurred ones) in `src/components/home/HeroVideo.tsx`. Frames of any size work without code changes:
 
 ```bash
-ffmpeg -i clip.mp4 -an -vf "scale=720:1280:flags=lanczos" -c:v libwebp -quality 74 public/hero-frames/m/f%03d.webp
-ffmpeg -i clip.mp4 -an -filter_complex "[0:v]split[a][b];[a]scale=1600:-2,crop=1600:900:0:801,boxblur=30:2[bg];[b]scale=1040:-2,crop=1040:900:0:322,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(min(X,W-1-X)/170,0,1)'[fg];[bg][fg]overlay=280:0,format=yuv420p" -c:v libwebp -quality 74 public/hero-frames/d/f%03d.webp
+ffmpeg -i clip.mp4 -an -vf "scale=1080:1920:flags=lanczos" -c:v libwebp -quality 88 -compression_level 6 public/hero-frames/m/f%03d.webp
+ffmpeg -i clip.mp4 -an -filter_complex "[0:v]split[a][b];[a]scale=1920:-2:flags=lanczos,crop=1920:1080:0:961,boxblur=36:2[bg];[b]scale=1248:-2:flags=lanczos,crop=1248:1080:0:386,format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='255*clip(min(X,W-1-X)/204,0,1)'[fg];[bg][fg]overlay=336:0,format=yuv420p" -c:v libwebp -quality 88 -compression_level 6 public/hero-frames/d/f%03d.webp
 ```
 
 The site doesn't load the `.mp4` itself. Move it out of `public/` before deploying to save 4.5 MB in `dist/`.

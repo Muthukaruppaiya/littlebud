@@ -6,6 +6,7 @@ import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { BudMark } from './components/Icons';
 import { useGlobalReveal } from './hooks/useMotion';
 import { Cursor } from './components/Cursor';
+import { Shutter } from './components/Shutter';
 import { Preloader } from './components/Preloader';
 import { ScrollTrigger, scrollToTop, startSmoothScroll } from './lib/smooth';
 import { markIntroDone } from './lib/intro';
@@ -59,6 +60,7 @@ function Shell() {
       </a>
       <Preloader onDone={markIntroDone} />
       <Cursor />
+      <Shutter />
       <ScrollToTop />
       <Navbar />
       <main id="main" className="flex-1">

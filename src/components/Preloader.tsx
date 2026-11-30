@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { gsap, reducedMotion } from '../lib/smooth';
+import { gsap, lockScroll, reducedMotion } from '../lib/smooth';
 import { BudMark } from './Icons';
 import { FEATURE } from '../data/photos';
 
@@ -23,7 +23,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       return;
     }
     sessionStorage.setItem(KEY, '1');
-    document.documentElement.style.overflow = 'hidden';
+    lockScroll(true);
     // Warm the hero image while the intro plays
     new Image().src = FEATURE.hero;
 
@@ -31,7 +31,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         onComplete: () => {
-          document.documentElement.style.overflow = '';
+          lockScroll(false);
           onDone();
         },
       });
@@ -43,7 +43,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     }, root);
     return () => {
       ctx.revert();
-      document.documentElement.style.overflow = '';
+      lockScroll(false);
     };
   }, [show, onDone]);
 
@@ -51,23 +51,23 @@ export function Preloader({ onDone }: { onDone: () => void }) {
   return (
     <div ref={root} className="fixed inset-0 z-[200]" aria-hidden>
       <div className="absolute inset-0 flex">
-        {['bg-cream-100', 'bg-blush-100', 'bg-cream-200', 'bg-blush-200'].map((c, i) => (
+        {['bg-cocoa-900', 'bg-[#1F1916]', 'bg-cocoa-900', 'bg-[#1F1916]'].map((c, i) => (
           <div key={i} className={`pl-panel h-full flex-1 ${c}`} />
         ))}
       </div>
       <div className="pl-inner absolute inset-0 grid place-items-center">
         <div className="text-center">
           <BudMark className="pl-mark mx-auto h-20 w-20" />
-          <p className="mt-5 overflow-hidden font-display text-4xl text-cocoa-800 sm:text-6xl">
+          <p className="mt-5 overflow-hidden font-display text-4xl font-light tracking-tight text-cream-50 sm:text-6xl">
             {['the', 'little', 'bud'].map((w) => (
               <span key={w} className="pl-word mr-3 inline-block last:mr-0">
                 {w}
               </span>
             ))}
           </p>
-          <p className="mt-3 font-hand text-2xl text-blush-500">celebrating childhood in photographs</p>
+          <p className="mt-3 font-hand text-xl text-gold-300">celebrating childhood in photographs</p>
         </div>
-        <span className="absolute bottom-8 right-8 font-display text-7xl tabular-nums text-cocoa-800/15 sm:text-9xl">{n}%</span>
+        <span className="absolute bottom-8 right-8 font-display text-7xl tabular-nums text-gold-400/15 sm:text-9xl">{n}%</span>
       </div>
     </div>
   );

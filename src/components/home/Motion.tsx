@@ -1,13 +1,13 @@
 import { Fragment, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react';
-import { gsap, ScrollTrigger, reducedMotion } from '../../lib/smooth';
+import { ArrowUpRight } from 'lucide-react';
+import { addStepScroll, gsap, reducedMotion } from '../../lib/smooth';
 import type { Photo } from '../../types';
-import { CATALOGUE, CATALOGUE_URL, catalogueEnquiry } from '../../data/catalogue';
 import { SESSIONS } from '../../data/sessions';
-import { waLink } from '../../data/site';
+import { SITE, waLink } from '../../data/site';
 import { Visual } from '../Visual';
-import { Star, WhatsAppIcon } from '../Icons';
+import { SectionHeading } from '../ui';
+import { WhatsAppIcon } from '../Icons';
 
 /* ════════════════════════════════════════════════════════════════════════
    Scroll-lit paragraph: words go from faint to full as you scroll past.
@@ -43,7 +43,7 @@ export function ScrollText({ text, className = '' }: { text: string; className?:
         const accent = tok.startsWith('*');
         return (
           <Fragment key={i}>
-            <span className={`word ${accent ? 'italic text-blush-500' : ''}`}>{accent ? tok.slice(1) : tok}</span>{' '}
+            <span className={`word ${accent ? 'italic text-gold-500' : ''}`}>{accent ? tok.slice(1) : tok}</span>{' '}
           </Fragment>
         );
       })}
@@ -98,13 +98,13 @@ export function HorizontalGallery({ photos, onOpen }: { photos: Photo[]; onOpen:
       >
         {/* Intro panel */}
         <div className="flex w-[82vw] shrink-0 flex-col justify-center sm:w-[38vw]">
-          <p className="eyebrow !text-blush-300">
-            <Star className="h-3.5 w-3.5" /> Selected work
+          <p className="eyebrow !text-gold-300">
+            <span aria-hidden className="h-px w-8 bg-current" /> Selected work
           </p>
           <h2 className="mt-5 font-display text-[clamp(3rem,7vw,7rem)] font-medium leading-[0.95] text-cream-50">
-            Little stories, <em className="text-blush-300">told softly.</em>
+            Little stories, <em className="text-gold-300">told softly.</em>
           </h2>
-          <p className="mt-6 max-w-md text-lg text-cream-300/80">Keep scrolling — every frame is a real session from our {`Theni`} studio.</p>
+          <p className="mt-6 max-w-md text-lg text-cream-300/80">Keep scrolling — every frame is a real session from our {SITE.city} studio.</p>
           <span className="mt-8 hidden items-center gap-3 text-sm font-bold text-cream-300 sm:flex">
             <span className="h-px w-16 bg-cream-300/50" /> drag on with your scroll
           </span>
@@ -130,7 +130,7 @@ export function HorizontalGallery({ photos, onOpen }: { photos: Photo[]; onOpen:
 
         {/* Outro panel */}
         <div className="flex w-[70vw] shrink-0 flex-col items-start justify-center sm:w-[30vw]">
-          <p className="font-hand text-3xl text-blush-300">want to see more?</p>
+          <p className="font-hand text-3xl text-gold-300">want to see more?</p>
           <Link to="/gallery" className="group mt-4 font-display text-5xl leading-tight text-cream-50 sm:text-6xl">
             Full gallery <ArrowUpRight className="inline h-10 w-10 transition-transform duration-500 group-hover:-translate-y-2 group-hover:translate-x-2" />
           </Link>
@@ -139,7 +139,7 @@ export function HorizontalGallery({ photos, onOpen }: { photos: Photo[]; onOpen:
 
       {motion && (
         <div className="absolute inset-x-[6vw] bottom-8 h-[2px] bg-cream-100/15">
-          <div ref={bar} className="h-full origin-left scale-x-0 bg-blush-300" />
+          <div ref={bar} className="h-full origin-left scale-x-0 bg-gold-300" />
         </div>
       )}
     </section>
@@ -147,198 +147,105 @@ export function HorizontalGallery({ photos, onOpen }: { photos: Photo[]; onOpen:
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Catalogue list: giant rows, a photo follows the cursor on hover (desktop).
+   Pinned session stack: each scroll (or swipe) slides the next card up over
+   the last one, which shrinks back. 5 sessions = 4 steps, then the page moves on.
    ════════════════════════════════════════════════════════════════════════ */
-export function CatalogueList() {
-  const root = useRef<HTMLDivElement>(null);
-  const preview = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<number | null>(null);
+const PEEK = 14; // px of each earlier card left visible above the next
 
-  useLayoutEffect(() => {
-    const el = root.current;
-    const pv = preview.current;
-    if (!el || !pv || !window.matchMedia('(hover: hover)').matches) return;
-    const xTo = gsap.quickTo(pv, 'x', { duration: 0.6, ease: 'power3' });
-    const yTo = gsap.quickTo(pv, 'y', { duration: 0.6, ease: 'power3' });
-    const move = (e: PointerEvent) => {
-      const r = el.getBoundingClientRect();
-      xTo(e.clientX - r.left);
-      yTo(e.clientY - r.top);
-    };
-    el.addEventListener('pointermove', move);
-    return () => el.removeEventListener('pointermove', move);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (reducedMotion() || !root.current) return;
-    const ctx = gsap.context(() => {
-      gsap.from('.cat-row', { y: 60, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } });
-    }, root);
-    return () => ctx.revert();
-  }, []);
-
-  const cur = active !== null ? CATALOGUE[active] : null;
-
-  return (
-    <div ref={root} className="relative" onPointerLeave={() => setActive(null)}>
-      {/* floating preview */}
-      <div
-        ref={preview}
-        aria-hidden
-        className={`pointer-events-none absolute left-0 top-0 z-20 hidden h-72 w-56 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[1.75rem] shadow-lift transition-[opacity,transform] duration-500 md:block ${
-          cur ? 'scale-100 opacity-100' : 'scale-50 opacity-0'
-        }`}
-        style={{ rotate: '-4deg' }}
-      >
-        {cur && <Visual key={cur.id} src={cur.image} alt="" emoji={cur.art.emoji} from={cur.art.from} to={cur.art.to} className="animate-zoom-in" />}
-      </div>
-
-      <ul className="border-t border-cocoa-700/10">
-        {CATALOGUE.map((c, i) => (
-          <li key={c.id} className="cat-row">
-            <a
-              href={catalogueEnquiry(c.title)}
-              target="_blank"
-              rel="noopener"
-              onPointerEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              data-cursor="Enquire"
-              className="group relative flex items-center gap-4 overflow-hidden border-b border-cocoa-700/10 py-5 sm:gap-8 sm:py-7"
-            >
-              <span className="absolute inset-0 origin-bottom scale-y-0 bg-blush-100 transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:scale-y-100" />
-              <span className="relative w-8 font-display text-sm tabular-nums text-cocoa-400 sm:w-12">{String(i + 1).padStart(2, '0')}</span>
-              <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl md:hidden">
-                <Visual src={c.image} alt="" emoji={c.art.emoji} from={c.art.from} to={c.art.to} className="[&_span]:!text-3xl" />
-              </span>
-              <span className="relative flex-1">
-                <span className="block font-display text-3xl leading-none text-cocoa-800 transition-transform duration-500 group-hover:translate-x-3 sm:text-5xl lg:text-6xl">
-                  {c.title}
-                </span>
-                <span className="mt-2 block text-sm text-cocoa-500 sm:text-base">{c.note}</span>
-              </span>
-              <span className="relative grid h-12 w-12 shrink-0 place-items-center rounded-full border border-cocoa-700/15 text-cocoa-600 transition-all duration-500 group-hover:rotate-45 group-hover:border-blush-500 group-hover:bg-blush-500 group-hover:text-white sm:h-14 sm:w-14">
-                <ArrowUpRight className="h-5 w-5" />
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <a href={CATALOGUE_URL} target="_blank" rel="noopener" className="btn-wa">
-          <ShoppingBag className="h-4 w-4" /> Open WhatsApp catalogue
-        </a>
-        <Link to="/catalogue" className="btn-ghost group">
-          Browse collections <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-/* ════════════════════════════════════════════════════════════════════════
-   Stacking session cards: each card sticks, the one beneath shrinks back.
-   ════════════════════════════════════════════════════════════════════════ */
 export function StackedSessions() {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
+  const [motion] = useState(() => !reducedMotion());
+  const n = SESSIONS.length;
+
   useLayoutEffect(() => {
-    if (reducedMotion() || !root.current) return;
+    if (!motion || !root.current) return;
+    let removeStep = () => {};
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.stack-card');
-      cards.forEach((card, i) => {
-        if (i === cards.length - 1) return;
-        gsap.to(card.querySelector('.stack-inner'), {
-          scale: 0.9 + i * 0.015,
-          filter: 'brightness(0.86)',
-          ease: 'none',
-          scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 18%', scrub: true },
-        });
+      const inners = cards.map((c) => c.querySelector('.stack-inner'));
+      const shades = cards.map((c) => c.querySelector('.stack-shade'));
+      // force3D keeps every card on its own GPU layer; dimming uses an overlay's opacity,
+      // not a CSS filter, which Chrome re-rasterises (black flash) after each move
+      gsap.set(cards.slice(1), { yPercent: 120, force3D: true });
+      gsap.set(inners, { force3D: true });
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top top',
+          end: () => `+=${(n - 1) * window.innerHeight * 0.75}`,
+          pin: true,
+          scrub: 0.4,
+          invalidateOnRefresh: true,
+        },
       });
+      cards.forEach((card, i) => {
+        if (!i) return;
+        tl.to(card, { yPercent: 0, force3D: true, duration: 1 }, i - 1);
+        for (let k = 0; k < i; k++) {
+          const depth = i - k;
+          tl.to(inners[k], { scale: 1 - depth * 0.045, force3D: true, duration: 1 }, i - 1);
+          tl.to(shades[k], { opacity: Math.min(depth * 0.08, 0.3), duration: 1 }, i - 1);
+        }
+      });
+      removeStep = addStepScroll(
+        tl.scrollTrigger!,
+        cards.map((_, i) => i / (n - 1)),
+        { glide: 0.95, touch: true },
+      );
     }, root);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <div ref={root} className="relative">
-      {SESSIONS.map((s, i) => (
-        <div key={s.id} className="stack-card sticky pb-6" style={{ top: `calc(12vh + ${i * 18}px)` }}>
-          <article className="stack-inner grid origin-top overflow-hidden rounded-[2.25rem] bg-white shadow-lift ring-1 ring-cocoa-700/5 md:min-h-[64vh] md:grid-cols-2">
-            <div className="group relative h-64 overflow-hidden sm:h-80 md:h-auto">
-              <Visual src={s.image} alt={`${s.short} — The Little Bud Photography`} emoji={s.emoji} label={s.image ? undefined : 'photos coming soon'} className="transition-transform duration-[1.2s] group-hover:scale-105" />
-              <span className="absolute left-5 top-5 rounded-full bg-white/90 px-4 py-1.5 text-xs font-extrabold text-cocoa-700 backdrop-blur">{s.idealAge}</span>
-            </div>
-            <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
-              <span className="font-display text-6xl text-blush-200 sm:text-8xl">0{i + 1}</span>
-              <h3 className="mt-2 font-display text-4xl font-medium sm:text-5xl">{s.short}</h3>
-              <p className="mt-2 font-hand text-2xl text-blush-500">{s.tagline}</p>
-              <p className="mt-4 leading-relaxed text-cocoa-500">{s.description}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {s.includes.slice(0, 3).map((x) => (
-                  <li key={x} className="rounded-full bg-cream-200 px-3 py-1.5 text-xs font-bold text-cocoa-600">
-                    {x}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={waLink(`Hi Chandini! I'd like to book a ${s.short}. Could you share packages and dates?`)} target="_blank" rel="noopener" className="btn-primary !py-3">
-                  <WhatsAppIcon className="h-4 w-4" /> Book
-                </a>
-                <Link to={`/sessions#${s.slug}`} className="btn-ghost !py-3">
-                  Details
-                </Link>
-              </div>
-            </div>
-          </article>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* ════════════════════════════════════════════════════════════════════════
-   Marquee that speeds up / reverses with your scroll velocity.
-   ════════════════════════════════════════════════════════════════════════ */
-export function VelocityMarquee({ items, reverse = false, className = '' }: { items: string[]; reverse?: boolean; className?: string }) {
-  const track = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = track.current;
-    if (!el || reducedMotion()) return;
-    let x = 0;
-    let boost = 0;
-    let dir = reverse ? 1 : -1;
-    const st = ScrollTrigger.create({
-      onUpdate: (self) => {
-        boost = Math.min(Math.abs(self.getVelocity()) / 120, 18);
-        dir = (self.direction === 1 ? -1 : 1) * (reverse ? -1 : 1);
-      },
-    });
-    const tick = () => {
-      const half = el.scrollWidth / 2;
-      x += dir * (0.6 + boost);
-      boost *= 0.92;
-      if (x <= -half) x += half;
-      if (x >= 0) x -= half;
-      el.style.transform = `translate3d(${x}px,0,0)`;
-    };
-    gsap.ticker.add(tick);
     return () => {
-      gsap.ticker.remove(tick);
-      st.kill();
+      removeStep();
+      ctx.revert();
     };
-  }, [reverse]);
+  }, [motion, n]);
 
-  const row = [...items, ...items, ...items, ...items];
   return (
-    <div className={`overflow-hidden ${className}`} aria-hidden>
-      <div ref={track} className="flex w-max items-center gap-8 will-change-transform">
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-8 whitespace-nowrap font-display text-[clamp(3rem,8vw,8rem)] leading-none">
-            <span className={i % 2 ? 'text-outline' : ''}>{t}</span>
-            <Star className="h-8 w-8 text-blush-400 sm:h-12 sm:w-12" />
-          </span>
-        ))}
+    <section
+      ref={root}
+      aria-label="Sessions"
+      className={`relative bg-gradient-to-b from-gold-100/70 via-cream-100 to-cream-100 ${
+        motion ? 'flex h-[100svh] flex-col overflow-hidden pb-5 pt-20 sm:pb-8 sm:pt-24' : 'section'
+      }`}
+    >
+      <div className="container-x">
+        <SectionHeading eyebrow="Sessions" title="Made for" accent="every little stage" />
       </div>
-    </div>
+      <div className={`container-x relative ${motion ? 'mt-6 min-h-0 flex-1 sm:mt-10' : 'mt-12'}`}>
+        <div className={`relative mx-auto max-w-6xl ${motion ? 'h-full max-h-[42rem]' : 'space-y-6'}`}>
+          {SESSIONS.map((s, i) => (
+            <div
+              key={s.id}
+              className={`stack-card ${motion ? 'absolute inset-x-0 will-change-transform' : 'h-[80svh] max-h-[42rem]'}`}
+              style={motion ? { top: i * PEEK, height: `calc(100% - ${(n - 1) * PEEK}px)`, zIndex: i } : undefined}
+            >
+              <article className="stack-inner relative grid h-full origin-top [backface-visibility:hidden] grid-rows-[36%_1fr] overflow-hidden rounded-[2rem] bg-white shadow-lift ring-1 ring-cocoa-700/5 md:grid-cols-2 md:grid-rows-1 md:rounded-[2.25rem]">
+                <div className="group relative min-h-0 overflow-hidden">
+                  <Visual eager src={s.image} alt={`${s.short} — The Little Bud Photography`} emoji={s.emoji} label={s.image ? undefined : 'photos coming soon'} className="transition-transform duration-[1.2s] group-hover:scale-105" />
+                  <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-extrabold text-cocoa-700 backdrop-blur">{s.idealAge}</span>
+                  <span className="absolute bottom-3 right-4 font-display text-5xl text-white/85 drop-shadow md:hidden">0{i + 1}</span>
+                </div>
+                <div className="flex min-h-0 flex-col justify-center p-5 sm:p-10 lg:p-14">
+                  <span className="hidden font-display text-8xl text-gold-200 md:block">0{i + 1}</span>
+                  <h3 className="font-display text-3xl font-medium leading-tight sm:text-5xl md:mt-2">{s.short}</h3>
+                  <p className="mt-1 font-hand text-xl text-gold-600 sm:mt-2 sm:text-2xl">{s.tagline}</p>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-cocoa-500 sm:mt-4 sm:line-clamp-none sm:text-base [@media(max-height:700px)]:hidden">{s.description}</p>
+                  <div className="mt-4 flex flex-wrap gap-3 sm:mt-7">
+                    <a href={waLink(`Hi Chandini! I'd like to book a ${s.short}. Could you share packages and dates?`)} target="_blank" rel="noopener" className="btn-primary !py-2.5 sm:!py-3">
+                      <WhatsAppIcon className="h-4 w-4" /> Book
+                    </a>
+                    <Link to={`/sessions#${s.slug}`} className="btn-ghost !py-2.5 sm:!py-3">
+                      Details
+                    </Link>
+                  </div>
+                </div>
+                <div aria-hidden className="stack-shade pointer-events-none absolute inset-0 z-10 bg-cocoa-900 opacity-0" />
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -350,6 +257,11 @@ export function ParallaxImage({ src, alt, className = '' }: { src: string; alt: 
   useLayoutEffect(() => {
     if (reducedMotion() || !wrap.current) return;
     const ctx = gsap.context(() => {
+      gsap.fromTo(
+        wrap.current,
+        { clipPath: 'inset(100% 0% 0% 0% round 2rem)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 2rem)', duration: 1.6, ease: 'expo.inOut', scrollTrigger: { trigger: wrap.current, start: 'top 85%' } },
+      );
       gsap.fromTo('img', { yPercent: -12, scale: 1.2 }, { yPercent: 12, scale: 1.05, ease: 'none', scrollTrigger: { trigger: wrap.current, start: 'top bottom', end: 'bottom top', scrub: true } });
     }, wrap);
     return () => ctx.revert();

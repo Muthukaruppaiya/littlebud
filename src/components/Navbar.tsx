@@ -14,7 +14,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <span className={`block font-display text-xl font-semibold tracking-tight ${light ? 'text-white' : 'text-cocoa-800'}`}>
           the little bud
         </span>
-        <span className={`mt-1 block font-hand text-base ${light ? 'text-blush-200' : 'text-blush-500'}`}>
+        <span className={`mt-1 block font-hand text-base ${light ? 'text-gold-200' : 'text-gold-500'}`}>
           by {SITE.photographer}
         </span>
       </span>
@@ -60,7 +60,7 @@ export function Navbar() {
       >
         <div
           className={`transition-all duration-500 ${
-            scrolled ? 'bg-cream-50/80 py-2.5 shadow-[0_6px_30px_-18px_rgba(69,52,47,.35)] backdrop-blur-xl' : 'py-5'
+            scrolled ? 'bg-cream-50/80 py-2.5 shadow-[0_6px_30px_-18px_rgba(28,23,20,.35)] backdrop-blur-xl' : 'py-5'
           }`}
         >
           <div className="container-x flex items-center justify-between gap-6">
@@ -74,7 +74,7 @@ export function Navbar() {
                   end={l.to === '/'}
                   className={({ isActive }) =>
                     `rounded-full px-4 py-2 text-sm font-bold transition-all duration-300 ${
-                      isActive ? 'bg-blush-500 text-white shadow-md' : 'text-cocoa-600 hover:bg-blush-100 hover:text-blush-600'
+                      isActive ? 'bg-gold-500 text-white shadow-md' : 'text-cocoa-600 hover:bg-gold-100 hover:text-gold-600'
                     }`
                   }
                 >
@@ -106,7 +106,7 @@ export function Navbar() {
           </div>
         </div>
         {/* Reading progress */}
-        <div className="h-[3px] origin-left bg-gradient-to-r from-blush-400 via-butter-300 to-sage-400" style={{ transform: `scaleX(${progress})` }} />
+        <div className="h-px origin-left bg-gold-500" style={{ transform: `scaleX(${progress})` }} />
       </header>
 
       {/* Mobile menu */}
@@ -132,7 +132,7 @@ export function Navbar() {
                   className={({ isActive }) =>
                     `font-display text-4xl transition-all duration-500 ${
                       open ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
-                    } ${isActive ? 'italic text-blush-500' : 'text-cocoa-800'}`
+                    } ${isActive ? 'italic text-gold-500' : 'text-cocoa-800'}`
                   }
                 >
                   {l.label}

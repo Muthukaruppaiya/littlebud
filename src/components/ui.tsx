@@ -1,7 +1,6 @@
 import type { CSSProperties, ElementType, ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
-import { Squiggle, Star, Heart, Cloud } from './Icons';
 
 /* ---------- Reveal-on-scroll wrapper ---------- */
 interface RevealProps {
@@ -39,15 +38,12 @@ export function SectionHeading({
   return (
     <div className={`${center ? 'mx-auto text-center' : ''} max-w-2xl ${className}`}>
       <Reveal as="p" className="eyebrow">
-        <Star className="h-3.5 w-3.5" /> {eyebrow}
+        <span aria-hidden className="h-px w-8 bg-current" /> {eyebrow}
       </Reveal>
       <Reveal as="h2" delay={80} className="mt-4 text-4xl font-medium leading-[1.08] sm:text-5xl">
         {title}{' '}
         {accent && (
-          <span className="relative inline-block italic text-blush-500">
-            {accent}
-            <Squiggle className="absolute -bottom-2 left-0 h-3 w-full text-butter-300" />
-          </span>
+          <span className="text-shimmer inline-block pb-1 italic">{accent}</span>
         )}
       </Reveal>
       {text && (
@@ -80,7 +76,7 @@ export function PageHero({
       <Blobs />
       <div className="container-x relative">
         <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1 text-sm font-semibold text-cocoa-400 animate-fade-in">
-          <Link to="/" className="hover:text-blush-500">
+          <Link to="/" className="hover:text-gold-500">
             Home
           </Link>
           <ChevronRight className="h-4 w-4" />
@@ -89,11 +85,11 @@ export function PageHero({
           </span>
         </nav>
         <p className="eyebrow animate-fade-in">
-          <Star className="h-3.5 w-3.5" /> {eyebrow}
+          <span aria-hidden className="h-px w-8 bg-current" /> {eyebrow}
         </p>
         <h1 className="mt-4 max-w-4xl text-5xl font-medium leading-[1.03] animate-fade-in [animation-delay:.1s] sm:text-6xl lg:text-7xl">
           {title}{' '}
-          {accent && <span className="italic text-blush-500">{accent}</span>}
+          {accent && <span className="text-shimmer inline-block pb-1 italic">{accent}</span>}
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cocoa-500 animate-fade-in [animation-delay:.2s] md:text-xl">
           {text}
@@ -108,14 +104,11 @@ export function PageHero({
 export function Blobs({ variant = 'default' }: { variant?: 'default' | 'warm' }) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-0 overflow-hidden">
-      <div className="absolute -right-24 -top-24 h-[28rem] w-[28rem] animate-blob bg-blush-200/60 blur-3xl" />
-      <div className="absolute -left-32 top-40 h-[22rem] w-[22rem] animate-blob bg-butter-200/60 blur-3xl [animation-delay:-4s]" />
+      <div className="absolute -right-24 -top-24 h-[28rem] w-[28rem] animate-blob bg-gold-200/60 blur-3xl" />
+      <div className="absolute -left-32 top-40 h-[22rem] w-[22rem] animate-blob bg-gold-200/60 blur-3xl [animation-delay:-4s]" />
       {variant === 'default' && (
-        <div className="absolute bottom-0 right-1/3 h-72 w-72 animate-blob bg-sage-200/60 blur-3xl [animation-delay:-8s]" />
+        <div className="absolute bottom-0 right-1/3 h-72 w-72 animate-blob bg-taupe-200/60 blur-3xl [animation-delay:-8s]" />
       )}
-      <Star className="absolute left-[8%] top-[30%] h-5 w-5 animate-float text-butter-300" />
-      <Heart className="absolute right-[12%] top-[38%] h-5 w-5 animate-float-slow text-blush-300 [--r:-12deg]" />
-      <Cloud className="absolute right-[24%] top-[18%] h-8 w-14 animate-float-slow text-white" />
     </div>
   );
 }
@@ -129,7 +122,7 @@ export function Marquee({ items, className = '' }: { items: string[]; className?
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-10 whitespace-nowrap font-display text-3xl italic md:text-5xl">
             {t}
-            <Star className="h-6 w-6 not-italic text-butter-300" />
+            <span aria-hidden className="h-1.5 w-1.5 rotate-45 bg-gold-400" />
           </span>
         ))}
       </div>

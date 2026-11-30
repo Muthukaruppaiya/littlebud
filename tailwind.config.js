@@ -4,65 +4,57 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Warm milk & cream base
+        // Ivory & linen base
         cream: {
-          50: '#FFFDF9',
-          100: '#FFF8F1',
-          200: '#FBEFE3',
-          300: '#F5E2CF',
+          50: '#FDFBF7',
+          100: '#F7F3EC',
+          200: '#EFE8DC',
+          300: '#E2D8C7',
         },
-        // Soft blush / rose — the signature "bud" colour
-        blush: {
-          100: '#FCEBE7',
-          200: '#F8D9D2',
-          300: '#F1BDB2',
-          400: '#E89E92',
-          500: '#D97B6F',
-          600: '#BD5F55',
-          700: '#9A4A43',
+        // Champagne / antique gold: the signature accent
+        gold: {
+          100: '#F6EFE3',
+          200: '#EBDDC4',
+          300: '#DCC59E',
+          400: '#C4A574',
+          500: '#A8834C',
+          600: '#8A6A3B',
+          700: '#6E5430',
         },
-        // Leaf / sage — the "little bud" stem
-        sage: {
-          100: '#EEF3EA',
-          200: '#DCE7D5',
-          300: '#BFD2B5',
-          400: '#98B48B',
-          500: '#6F8F63',
-          600: '#56734C',
+        // Warm greige for quiet secondary tones
+        taupe: {
+          100: '#F1EEEA',
+          200: '#E3DDD5',
+          300: '#CFC6BA',
+          400: '#A89A8A',
+          500: '#7D6F62',
+          600: '#5F544A',
         },
-        butter: {
-          100: '#FFF6DB',
-          200: '#FCEBB4',
-          300: '#F6D987',
-        },
-        sky: {
-          100: '#EAF2F8',
-          200: '#D3E4F0',
-          300: '#B2CFE3',
-        },
+        // Espresso: text and dark sections
         cocoa: {
-          300: '#B7A39B',
-          400: '#94807A',
-          500: '#75625C',
-          600: '#5A4741',
-          700: '#45342F',
-          800: '#33251F',
-          900: '#231915',
+          300: '#BDB2A8',
+          400: '#978A80',
+          500: '#75685F',
+          600: '#574B45',
+          700: '#3D3430',
+          800: '#2A2320',
+          900: '#1A1512',
         },
       },
       fontFamily: {
         display: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"Nunito"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        hand: ['"Caveat"', 'cursive'],
+        sans: ['"Jost"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        // Accent lines: elegant serif italic (was handwriting)
+        hand: ['"Fraunces"', 'Georgia', 'serif'],
       },
       borderRadius: {
         '4xl': '2rem',
         '5xl': '2.75rem',
       },
       boxShadow: {
-        soft: '0 10px 40px -12px rgba(69, 52, 47, 0.18)',
-        lift: '0 24px 60px -20px rgba(69, 52, 47, 0.30)',
-        glow: '0 0 0 6px rgba(232, 158, 146, 0.18)',
+        soft: '0 10px 40px -14px rgba(26, 21, 18, 0.16)',
+        lift: '0 30px 70px -24px rgba(26, 21, 18, 0.32)',
+        glow: '0 0 0 6px rgba(168, 131, 76, 0.16)',
       },
       keyframes: {
         float: {

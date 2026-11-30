@@ -75,7 +75,7 @@ export function Contact() {
             {sent ? (
               <div className="grid min-h-[420px] place-items-center text-center animate-zoom-in">
                 <div>
-                  <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-sage-100 text-sage-600">
+                  <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-taupe-100 text-taupe-600">
                     <CheckCircle2 className="h-10 w-10" />
                   </span>
                   <h2 className="mt-6 text-4xl font-medium">Almost there!</h2>
@@ -125,7 +125,7 @@ export function Contact() {
                         onClick={() => set('session', s.short)}
                         aria-pressed={f.session === s.short}
                         className={`rounded-full px-4 py-2.5 text-sm font-bold ring-2 transition-all duration-300 ${
-                          f.session === s.short ? 'bg-blush-500 text-white ring-blush-500' : 'bg-cream-50 text-cocoa-600 ring-cream-300 hover:ring-blush-200'
+                          f.session === s.short ? 'bg-gold-500 text-white ring-gold-500' : 'bg-cream-50 text-cocoa-600 ring-cream-300 hover:ring-gold-200'
                         }`}
                       >
                         {s.name}
@@ -149,7 +149,7 @@ export function Contact() {
                         type="button"
                         onClick={() => set('stage', v)}
                         aria-pressed={f.stage === v}
-                        className={`rounded-xl px-2 py-2.5 text-sm font-bold transition-all ${f.stage === v ? 'bg-white text-blush-600 shadow-soft' : 'text-cocoa-500'}`}
+                        className={`rounded-xl px-2 py-2.5 text-sm font-bold transition-all ${f.stage === v ? 'bg-white text-gold-600 shadow-soft' : 'text-cocoa-500'}`}
                       >
                         {l}
                       </button>
@@ -184,10 +184,10 @@ export function Contact() {
           {/* Contact details */}
           <div className="space-y-5">
             <Reveal delay={100} className="card space-y-1 p-3">
-              <ContactRow href={waLink()} icon={<WhatsAppIcon className="h-5 w-5" />} tint="bg-[#25D366]/15 text-[#128C7E]" label="WhatsApp" value={SITE.phoneDisplay} external />
-              <ContactRow href={SITE.phoneHref} icon={<Phone className="h-5 w-5" />} tint="bg-blush-100 text-blush-600" label="Call us" value={SITE.phoneDisplay} />
-              <ContactRow href={SITE.catalogueUrl} icon={<ShoppingBag className="h-5 w-5" />} tint="bg-butter-100 text-[#9a7414]" label="Packages & prices" value="WhatsApp catalogue" external />
-              <ContactRow href={SITE.instagramUrl} icon={<InstagramIcon className="h-5 w-5" />} tint="bg-sky-100 text-[#4F7EA0]" label="Instagram" value={SITE.instagramHandle} external />
+              <ContactRow href={waLink()} icon={<WhatsAppIcon className="h-5 w-5" />} tint="bg-gold-100 text-[#7A5E33]" label="WhatsApp" value={SITE.phoneDisplay} external />
+              <ContactRow href={SITE.phoneHref} icon={<Phone className="h-5 w-5" />} tint="bg-gold-100 text-gold-600" label="Call us" value={SITE.phoneDisplay} />
+              <ContactRow href={SITE.catalogueUrl} icon={<ShoppingBag className="h-5 w-5" />} tint="bg-gold-100 text-[#7A5E33]" label="Packages & prices" value="WhatsApp catalogue" external />
+              <ContactRow href={SITE.instagramUrl} icon={<InstagramIcon className="h-5 w-5" />} tint="bg-cream-100 text-[#6B5D52]" label="Instagram" value={SITE.instagramHandle} external />
             </Reveal>
 
             <Reveal delay={200} className="card overflow-hidden">
@@ -200,14 +200,14 @@ export function Contact() {
               />
               <div className="space-y-3 p-6">
                 <p className="flex gap-3 text-cocoa-600">
-                  <MapPin className="h-5 w-5 shrink-0 text-blush-500" />
+                  <MapPin className="h-5 w-5 shrink-0 text-gold-500" />
                   <span>
                     <strong className="block text-cocoa-700">{SITE.name}</strong>
                     {SITE.address}
                   </span>
                 </p>
                 <p className="flex gap-3 text-cocoa-600">
-                  <Clock className="h-5 w-5 shrink-0 text-blush-500" /> {SITE.hours}
+                  <Clock className="h-5 w-5 shrink-0 text-gold-500" /> {SITE.hours}
                 </p>
               </div>
             </Reveal>
@@ -223,7 +223,7 @@ function Field({ label, error, children }: { label: string; error?: string; chil
     <label className="block">
       <span className="mb-2 block text-sm font-extrabold text-cocoa-700">{label}</span>
       {children}
-      {error && <span className="mt-1.5 block text-sm font-semibold text-blush-600" role="alert">{error}</span>}
+      {error && <span className="mt-1.5 block text-sm font-semibold text-gold-600" role="alert">{error}</span>}
     </label>
   );
 }

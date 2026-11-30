@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, reducedMotion } from '../lib/smooth';
 
 /**
- * A soft blush cursor that trails the pointer, grows over links/buttons, and
+ * A champagne-gold cursor that trails the pointer, grows over links/buttons, and
  * shows a label over anything with [data-cursor="View"] etc. Desktop only.
  */
 export function Cursor() {
@@ -25,11 +25,26 @@ export function Cursor() {
     const xRing = gsap.quickTo(ring.current, 'x', { duration: 0.5, ease: 'power3' });
     const yRing = gsap.quickTo(ring.current, 'y', { duration: 0.5, ease: 'power3' });
 
+    // Magnetic buttons: the button leans toward the pointer, then springs back
+    let magnet: HTMLElement | null = null;
+    const release = () => {
+      if (magnet) gsap.to(magnet, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)' });
+      magnet = null;
+    };
     const move = (e: PointerEvent) => {
       xDot(e.clientX);
       yDot(e.clientY);
       xRing(e.clientX);
       yRing(e.clientY);
+      const el = (e.target as HTMLElement).closest<HTMLElement>('.btn, [data-magnetic]');
+      if (el !== magnet) release();
+      if (el) {
+        magnet = el;
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        gsap.to(el, { x: dx * 0.28, y: dy * 0.4, duration: 0.6, ease: 'power3.out' });
+      }
     };
     const over = (e: PointerEvent) => {
       const t = e.target as HTMLElement;
@@ -38,7 +53,10 @@ export function Cursor() {
       setLabel(labelled?.dataset.cursor ?? '');
       ring.current!.dataset.state = labelled ? 'label' : interactive ? 'hover' : '';
     };
-    const leave = () => gsap.to([dot.current, ring.current], { opacity: 0, duration: 0.3 });
+    const leave = () => {
+      release();
+      gsap.to([dot.current, ring.current], { opacity: 0, duration: 0.3 });
+    };
     const enter = () => gsap.to([dot.current, ring.current], { opacity: 1, duration: 0.3 });
 
     window.addEventListener('pointermove', move);
@@ -50,17 +68,18 @@ export function Cursor() {
       window.removeEventListener('pointerover', over);
       document.removeEventListener('pointerleave', leave);
       document.removeEventListener('pointerenter', enter);
+      release();
     };
   }, [enabled]);
 
   if (!enabled) return null;
   return (
     <>
-      <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] -ml-1 -mt-1 h-2 w-2 rounded-full bg-blush-500" />
+      <div ref={dot} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[100] -ml-1 -mt-1 h-2 w-2 rounded-full bg-gold-500 mix-blend-multiply" />
       <div
         ref={ring}
         aria-hidden
-        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[99] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-blush-400/60 text-[11px] font-extrabold uppercase tracking-widest text-white transition-[width,height,background-color,border-color] duration-300"
+        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[99] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-gold-500/50 text-[11px] font-extrabold uppercase tracking-widest text-white transition-[width,height,background-color,border-color] duration-300"
       >
         <span className="cursor-label opacity-0 transition-opacity duration-300">{label}</span>
       </div>

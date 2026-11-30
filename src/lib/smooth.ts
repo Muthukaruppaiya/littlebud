@@ -11,11 +11,14 @@ export const reducedMotion = () =>
 
 let lenis: Lenis | null = null;
 
-/** Optional hook that can take over wheel/touch input (return false to swallow the event) */
+/** Hooks that can take over wheel/touch input (return false to swallow the event) */
 type Interceptor = (data: { deltaX: number; deltaY: number; event: WheelEvent | TouchEvent }) => boolean;
-let interceptor: Interceptor | null = null;
-export const setScrollInterceptor = (fn: Interceptor | null) => {
-  interceptor = fn;
+const interceptors = new Set<Interceptor>();
+export const addScrollInterceptor = (fn: Interceptor) => {
+  interceptors.add(fn);
+  return () => {
+    interceptors.delete(fn);
+  };
 };
 
 /** Starts buttery smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync */
@@ -27,7 +30,10 @@ export function startSmoothScroll() {
     wheelMultiplier: 0.9,
     smoothWheel: true,
     anchors: { offset: -100 },
-    virtualScroll: (data) => (interceptor ? interceptor(data) : true),
+    virtualScroll: (data) => {
+      for (const fn of interceptors) if (fn(data) === false) return false;
+      return true;
+    },
   });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => lenis?.raf(time * 1000));
@@ -53,4 +59,52 @@ export function scrollToEl(el: HTMLElement | null, offset = -120) {
   if (!el) return;
   if (lenis) lenis.scrollTo(el, { offset });
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: 'smooth' });
+}
+
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/**
+ * Stepped scrolling over a pinned ScrollTrigger: inside its range, one wheel gesture
+ * (and, with `touch`, one swipe) glides smoothly to the next stop (stops are 0…1 progress).
+ * Returns a cleanup function.
+ */
+export function addStepScroll(st: ScrollTrigger, stops: number[], { glide = 1.2, touch = false } = {}) {
+  let gliding = false;
+  let cooldownUntil = 0;
+  let swipeUsed = false;
+  return addScrollInterceptor(({ deltaY, event }) => {
+    const isTouch = event.type.startsWith('touch');
+    if (isTouch && !touch) return true; // touch keeps native momentum
+    if (event.type === 'touchstart') {
+      swipeUsed = false;
+      return true;
+    }
+    if (event.type === 'touchend') return true;
+    const l = lenis;
+    if (!l || l.isStopped || Math.abs(deltaY) < 1) return true;
+    const y = l.targetScroll;
+    const len = st.end - st.start;
+    const down = deltaY > 0;
+    // Only take over inside this trigger's range
+    if (down ? y >= st.end - 2 || y < st.start - 2 : y <= st.start + 2 || y > st.end + 2) return true;
+    if (event.cancelable) event.preventDefault();
+    if (gliding || swipeUsed || performance.now() < cooldownUntil) return false;
+    if (isTouch && Math.abs(deltaY) < 4) return false; // ignore tiny finger jitter
+    const p = (y - st.start) / len;
+    const stop = down ? stops.find((s) => s > p + 0.02) : [...stops].reverse().find((s) => s < p - 0.02);
+    if (stop === undefined) return true;
+    gliding = true;
+    if (isTouch) swipeUsed = true; // one swipe = one step
+    l.scrollTo(st.start + stop * len, {
+      duration: glide,
+      easing: easeInOut,
+      lock: true,
+      force: true,
+      onComplete: () => {
+        gliding = false;
+        cooldownUntil = performance.now() + (isTouch ? 120 : 420); // swallow trackpad inertia tail
+      },
+    });
+    return false;
+  });
 }

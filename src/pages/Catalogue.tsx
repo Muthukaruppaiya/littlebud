@@ -71,7 +71,7 @@ export function Catalogue() {
                 <p className="mt-1 text-sm font-semibold text-white/85">{c.note}</p>
                 <div className="mt-4 flex translate-y-2 gap-2 opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   <a href={catalogueEnquiry(c.title)} target="_blank" rel="noopener" className="btn bg-white !px-4 !py-2.5 text-cocoa-700 hover:bg-cream-50">
-                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Enquire
+                    <WhatsAppIcon className="h-4 w-4" /> Enquire
                   </a>
                   <a href={CATALOGUE_URL} target="_blank" rel="noopener" aria-label={`See ${c.title} prices in the WhatsApp catalogue`} className="btn border border-white/50 !px-3.5 !py-2.5 text-white hover:bg-white/15">
                     Prices <ArrowUpRight className="h-4 w-4" />
@@ -94,7 +94,7 @@ export function Catalogue() {
               ['Fix your date', 'Share your due date or baby’s age and we’ll lock in the perfect slot.'],
             ].map(([t, d], i) => (
               <Reveal as="li" key={t} delay={i * 120} className="rounded-4xl bg-cream-50 p-8 ring-1 ring-cocoa-700/5">
-                <span className="font-display text-6xl italic text-blush-300">{i + 1}</span>
+                <span className="font-display text-6xl italic text-gold-300">{i + 1}</span>
                 <h3 className="mt-3 text-2xl font-medium">{t}</h3>
                 <p className="mt-2 text-cocoa-500">{d}</p>
               </Reveal>

@@ -66,7 +66,7 @@ export function Portfolio() {
           <div ref={bar} role="tablist" aria-label="Filter photos" className="relative mx-auto flex w-max gap-1 rounded-full bg-white/90 p-1.5 shadow-soft ring-1 ring-cocoa-700/5 backdrop-blur">
             <span
               aria-hidden
-              className="absolute top-1.5 h-[calc(100%-12px)] rounded-full bg-blush-500 shadow-md transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)]"
+              className="absolute top-1.5 h-[calc(100%-12px)] rounded-full bg-gold-500 shadow-md transition-all duration-500 ease-[cubic-bezier(.2,.8,.2,1)]"
               style={{ left: pill.left, width: pill.width }}
             />
             {CATEGORIES.filter((c) => count(c.id) > 0).map((c) => (
@@ -77,7 +77,7 @@ export function Portfolio() {
                 aria-selected={cat === c.id}
                 onClick={() => select(c.id)}
                 className={`relative z-10 flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold transition-colors duration-300 sm:px-5 ${
-                  cat === c.id ? 'text-white' : 'text-cocoa-600 hover:text-blush-600'
+                  cat === c.id ? 'text-white' : 'text-cocoa-600 hover:text-gold-600'
                 }`}
               >
                 {c.label}
@@ -93,7 +93,7 @@ export function Portfolio() {
           </div>
         ) : (
           <div className="mx-auto max-w-md rounded-4xl bg-white p-10 text-center shadow-soft">
-            <p className="font-hand text-3xl text-blush-500">fresh photos coming soon!</p>
+            <p className="font-hand text-3xl text-gold-500">fresh photos coming soon!</p>
             <p className="mt-2 text-cocoa-500">Meanwhile, see our latest work on Instagram.</p>
             <a href={SITE.instagramUrl} target="_blank" rel="noopener" className="btn-primary mt-6">
               <InstagramIcon className="h-4 w-4" /> {SITE.instagramHandle}

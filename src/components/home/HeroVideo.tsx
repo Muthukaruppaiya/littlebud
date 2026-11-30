@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import { gsap, getLenis, reducedMotion, setScrollInterceptor } from '../../lib/smooth';
+import { addStepScroll, gsap, reducedMotion } from '../../lib/smooth';
 import { SITE, waLink } from '../../data/site';
 import { WhatsAppIcon } from '../Icons';
 
@@ -22,10 +22,14 @@ const pickSet = (): SetKey => (window.innerWidth >= window.innerHeight ? 'd' : '
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-/** Each wheel/trackpad gesture glides to the next stop: 3 scrolls play the clip, the 4th moves on */
-const STOPS = [0, 1 / 3, 2 / 3, 1];
+/**
+ * Each wheel/trackpad gesture glides to the next stop: 3 scrolls play the clip, the 4th moves on.
+ * Stops sit on whole frames picked for sharpness (the clip has motion blur around frame 47).
+ */
+const STOP_FRAMES = [0, 26, 42, FRAME_COUNT - 1];
+const STOPS = STOP_FRAMES.map((f) => f / (FRAME_COUNT - 1));
+const SETTLE_MS = 140; // once scrolling rests this long, snap to one whole frame (no cross-fade ghosting)
 const GLIDE = 1.35; // seconds per stop
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
  * Full-bleed, scroll-scrubbed video hero. The clip plays frame by frame as you
@@ -73,6 +77,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
     let drawn = -1;
     let dirty = true;
     let lastLabel = -1;
+    let lastMove = 0;
 
     const loadSet = () => {
       const gen = ++generation;
@@ -160,9 +165,11 @@ export function HeroVideo({ ready }: { ready: boolean }) {
     let raf = 0;
     const tick = () => {
       if (!alive) return;
-      const diff = target - current;
+      // At rest, aim for the nearest whole frame so the still is a single crisp image
+      const goal = performance.now() - lastMove > SETTLE_MS ? Math.round(target) : target;
+      const diff = goal - current;
       // Lenis already smooths the scroll; this light lerp only bridges the 24fps gaps
-      current = Math.abs(diff) < 0.001 ? target : current + diff * 0.22;
+      current = Math.abs(diff) < 0.001 ? goal : current + diff * 0.22;
       if (dirty || current !== drawn) draw();
       raf = requestAnimationFrame(tick);
     };
@@ -174,6 +181,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
     ro.observe(cv);
 
     let gctx: gsap.Context | null = null;
+    let removeStep = () => {};
     if (!reduce) {
       gctx = gsap.context(() => {
         // One pinned trigger drives both the frames (own lerp) and the text (scrubbed timeline)
@@ -188,6 +196,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               target = self.progress * (FRAME_COUNT - 1);
+              lastMove = performance.now();
             },
           },
         });
@@ -210,8 +219,8 @@ export function HeroVideo({ ready }: { ready: boolean }) {
           .to('.hv-intro', { autoAlpha: 0, y: 30, duration: 0.1 }, 0.02)
           .fromTo('.hv-shade', { opacity: 1 }, { opacity: 0.55, duration: 0.25 }, 0)
           .add(captionIn('.hv-mid'), 0.16)
-          .add(captionOut('.hv-mid'), 0.42)
-          .add(captionIn('.hv-mid2'), 0.5)
+          .add(captionOut('.hv-mid'), 0.39)
+          .add(captionIn('.hv-mid2'), 0.47)
           .add(captionOut('.hv-mid2'), 0.74)
           .fromTo('.hv-end-shade', { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.8)
           .fromTo('.hv-end-line', { yPercent: 110 }, { yPercent: 0, ease: 'power3.out', stagger: 0.03, duration: 0.12 }, 0.84)
@@ -220,41 +229,12 @@ export function HeroVideo({ ready }: { ready: boolean }) {
           .fromTo('.hv-vf', { scale: 1 }, { scale: 0.97, duration: 1 }, 0)
           .to('.hv-progress', { scaleX: 1, duration: 1 }, 0);
         // Stepped wheel control: one gesture = one smooth glide to the next stop
-        const st = tl.scrollTrigger!;
-        let gliding = false;
-        let cooldownUntil = 0;
-        setScrollInterceptor(({ deltaY, event }) => {
-          if (event.type !== 'wheel') return true; // touch keeps native momentum
-          const lenis = getLenis();
-          if (!lenis || Math.abs(deltaY) < 1) return true;
-          const y = lenis.targetScroll;
-          const len = st.end - st.start;
-          const down = deltaY > 0;
-          // Only take over inside the hero range
-          if (down ? y >= st.end - 2 || y < st.start - 2 : y <= st.start + 2 || y > st.end + 2) return true;
-          if (event.cancelable) event.preventDefault();
-          if (gliding || performance.now() < cooldownUntil) return false;
-          const p = (y - st.start) / len;
-          const stop = down ? STOPS.find((s) => s > p + 0.02) : [...STOPS].reverse().find((s) => s < p - 0.02);
-          if (stop === undefined) return true;
-          gliding = true;
-          lenis.scrollTo(st.start + stop * len, {
-            duration: GLIDE,
-            easing: easeInOut,
-            lock: true,
-            force: true,
-            onComplete: () => {
-              gliding = false;
-              cooldownUntil = performance.now() + 420; // swallow trackpad inertia tail
-            },
-          });
-          return false;
-        });
+        removeStep = addStepScroll(tl.scrollTrigger!, STOPS, { glide: GLIDE });
       }, el);
     }
 
     return () => {
-      setScrollInterceptor(null);
+      removeStep();
       alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -363,7 +343,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
       {/* Title inside the picture */}
       <div className="pointer-events-none absolute inset-x-0 top-[17svh] z-20 text-center sm:top-1/2 sm:-translate-y-[58%]">
         <div className="hv-title">
-          <p className="hv-pop hero-title-glow font-hand text-2xl text-butter-100 sm:text-3xl">newborn &amp; baby photography · {SITE.city}</p>
+          <p className="hv-pop hero-title-glow font-hand text-2xl text-gold-100 sm:text-3xl">newborn &amp; baby photography · {SITE.city}</p>
           <h1 id="hero-title" className="hero-title-glow mt-1 font-display font-light leading-[0.82] tracking-[-0.04em] text-white">
             <span className="sr-only">The Little Bud Photography — newborn and baby photographer in {SITE.city}</span>
             <span aria-hidden className="line-mask block text-[clamp(4.6rem,22vw,16rem)]">
@@ -371,7 +351,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
             </span>
             <span
               aria-hidden
-              className="line-mask -mt-[0.06em] block text-[clamp(4.6rem,22vw,16rem)] italic text-blush-200 [font-variation-settings:'SOFT'_100,'WONK'_1]"
+              className="line-mask -mt-[0.06em] block text-[clamp(4.6rem,22vw,16rem)] italic text-gold-200 [font-variation-settings:'SOFT'_0,'WONK'_0] font-light"
             >
               {chars('bud')}
             </span>
@@ -381,29 +361,29 @@ export function HeroVideo({ ready }: { ready: boolean }) {
 
       {/* Middle caption */}
       <div className="hv-mid pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-[7vw] sm:right-auto sm:max-w-xl sm:px-0 sm:text-left">
-        <p className="hero-title-glow font-hand text-3xl text-butter-100">behind every frame</p>
+        <p className="hero-title-glow font-hand text-3xl text-gold-100">behind every frame</p>
         <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
-          patience, warmth <em className="text-blush-200">&amp; a lot of love.</em>
+          patience, warmth <em className="text-gold-200">&amp; a lot of love.</em>
         </p>
       </div>
 
       {/* Second caption */}
       <div className="hv-mid2 pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-auto sm:right-[7vw] sm:max-w-xl sm:px-0 sm:text-right">
-        <p className="hero-title-glow font-hand text-3xl text-butter-100">gentle &amp; baby-led</p>
+        <p className="hero-title-glow font-hand text-3xl text-gold-100">gentle &amp; baby-led</p>
         <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
-          every smile, <em className="text-blush-200">at their own pace.</em>
+          every smile, <em className="text-gold-200">at their own pace.</em>
         </p>
       </div>
 
       {/* End caption */}
-      <div className="absolute inset-x-0 bottom-0 z-20 px-7 pb-20 text-center sm:bottom-[12svh] sm:left-[7vw] sm:right-auto sm:max-w-2xl sm:px-0 sm:pb-0 sm:text-left">
-        <p className="hv-end-fade invisible font-hand text-3xl text-butter-100 opacity-0">every tiny moment, forever</p>
+      <div className="absolute inset-x-0 bottom-0 z-20 px-7 pb-20 motion-reduce:hidden text-center sm:bottom-[12svh] sm:left-[7vw] sm:right-auto sm:max-w-2xl sm:px-0 sm:pb-0 sm:text-left">
+        <p className="hv-end-fade invisible font-hand text-3xl text-gold-100 opacity-0">every tiny moment, forever</p>
         <h2 className="mt-1 font-display text-[clamp(2.6rem,6.5vw,6rem)] font-light leading-[0.95] tracking-[-0.035em] text-white">
           <span className="line-mask block">
             <span className="hv-end-line block">Celebrating childhood</span>
           </span>
           <span className="line-mask block">
-            <em className="hv-end-line block text-blush-200">in photographs.</em>
+            <em className="hv-end-line block text-gold-200">in photographs.</em>
           </span>
         </h2>
         <div className="hv-end-fade invisible mt-7 flex justify-center gap-2 opacity-0 sm:justify-start sm:gap-3">
@@ -435,7 +415,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
 
       {/* Playback progress */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 z-30 h-[3px] bg-white/10">
-        <div className="hv-progress h-full origin-left scale-x-0 bg-blush-400" />
+        <div className="hv-progress h-full origin-left scale-x-0 bg-gold-400" />
       </div>
     </section>
   );

@@ -87,10 +87,10 @@ export function HeroExpand({ ready }: { ready: boolean }) {
     <section ref={root} className="relative h-[100svh] overflow-hidden bg-cream-100" aria-labelledby="hero-title">
       {/* Background */}
       <div aria-hidden className="hero-fade pointer-events-none absolute inset-0">
-        <div className="absolute -left-40 top-10 h-[34rem] w-[34rem] animate-blob bg-blush-200/70 blur-3xl" />
-        <div className="absolute -right-40 bottom-0 h-[30rem] w-[30rem] animate-blob bg-butter-200/70 blur-3xl [animation-delay:-6s]" />
-        <Star className="absolute left-[18%] top-[22%] h-7 w-7 animate-float text-butter-300" />
-        <Heart className="absolute bottom-[20%] right-[20%] h-6 w-6 animate-float-slow text-blush-300" />
+        <div className="absolute -left-40 top-10 h-[34rem] w-[34rem] animate-blob bg-gold-200/70 blur-3xl" />
+        <div className="absolute -right-40 bottom-0 h-[30rem] w-[30rem] animate-blob bg-gold-200/70 blur-3xl [animation-delay:-6s]" />
+        <Star className="absolute left-[18%] top-[22%] h-7 w-7 animate-float text-gold-300" />
+        <Heart className="absolute bottom-[20%] right-[20%] h-6 w-6 animate-float-slow text-gold-300" />
       </div>
 
       {/* Giant words */}
@@ -99,7 +99,7 @@ export function HeroExpand({ ready }: { ready: boolean }) {
         <span aria-hidden className="hero-left line-mask absolute left-[4vw] top-[16svh] text-[clamp(4.2rem,15vw,15rem)] leading-[0.85] tracking-tight sm:top-1/2 sm:-translate-y-1/2">
           {chars('little')}
         </span>
-        <span aria-hidden className="hero-right line-mask absolute bottom-[14svh] right-[4vw] text-[clamp(4.2rem,15vw,15rem)] italic leading-[0.85] tracking-tight text-blush-500 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2">
+        <span aria-hidden className="hero-right line-mask absolute bottom-[14svh] right-[4vw] text-[clamp(4.2rem,15vw,15rem)] italic leading-[0.85] tracking-tight text-gold-500 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2">
           {chars('bud')}
         </span>
       </h1>
@@ -115,9 +115,9 @@ export function HeroExpand({ ready }: { ready: boolean }) {
           />
           <div className="hero-caption pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-cocoa-900/75 via-cocoa-900/10 to-transparent opacity-0">
             <div className="container-x pb-16 sm:pb-20">
-              <p className="font-hand text-3xl text-butter-100">every tiny moment, forever</p>
+              <p className="font-hand text-3xl text-gold-100">every tiny moment, forever</p>
               <p className="mt-2 max-w-3xl font-display text-4xl leading-[1.05] text-white sm:text-6xl lg:text-7xl">
-                Celebrating childhood <em className="text-blush-200">in photographs.</em>
+                Celebrating childhood <em className="text-gold-200">in photographs.</em>
               </p>
             </div>
           </div>

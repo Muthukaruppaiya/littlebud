@@ -138,7 +138,7 @@ export function LightboxModal({ photos, index, onChange }: Props) {
               onClick={() => onChange(i)}
               aria-label={`View photo ${i + 1}`}
               className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl transition-all ${
-                i === index ? 'ring-2 ring-blush-300 ring-offset-2 ring-offset-cocoa-900' : 'opacity-50 hover:opacity-100'
+                i === index ? 'ring-2 ring-gold-300 ring-offset-2 ring-offset-cocoa-900' : 'opacity-50 hover:opacity-100'
               }`}
             >
               <img src={img(p.src, 120)} alt="" loading="lazy" className="h-full w-full object-cover" />

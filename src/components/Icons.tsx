@@ -19,11 +19,11 @@ export const WhatsAppIcon = (p: P) => (
 /** The "little bud" mark — a rosebud with two leaves */
 export const BudMark = (p: P) => (
   <svg viewBox="0 0 64 64" aria-hidden {...p}>
-    <path d="M32 54 C32 45 32 38 32 31" stroke="#6F8F63" strokeWidth="3.4" strokeLinecap="round" fill="none" />
-    <path d="M32 43 C25.5 43 20.5 39.5 18.5 33 C25 32 30 35.5 32 43 Z" fill="#98B48B" />
-    <path d="M32 39 C38.5 39 43.5 35.5 45.5 29 C39 28 34 31.5 32 39 Z" fill="#6F8F63" />
-    <path d="M32 32 C24.5 29 22.5 20 26.8 12 C28.8 15.5 31 16.6 32 16.6 C33 16.6 35.2 15.5 37.2 12 C41.5 20 39.5 29 32 32 Z" fill="#D97B6F" />
-    <path d="M32 32 C28.8 26.5 28.8 21 32 16.6 C35.2 21 35.2 26.5 32 32 Z" fill="#F1BDB2" />
+    <path d="M32 54 C32 45 32 38 32 31" stroke="#7D6F62" strokeWidth="3.4" strokeLinecap="round" fill="none" />
+    <path d="M32 43 C25.5 43 20.5 39.5 18.5 33 C25 32 30 35.5 32 43 Z" fill="#A89A8A" />
+    <path d="M32 39 C38.5 39 43.5 35.5 45.5 29 C39 28 34 31.5 32 39 Z" fill="#7D6F62" />
+    <path d="M32 32 C24.5 29 22.5 20 26.8 12 C28.8 15.5 31 16.6 32 16.6 C33 16.6 35.2 15.5 37.2 12 C41.5 20 39.5 29 32 32 Z" fill="#A8834C" />
+    <path d="M32 32 C28.8 26.5 28.8 21 32 16.6 C35.2 21 35.2 26.5 32 32 Z" fill="#DCC59E" />
   </svg>
 );
 

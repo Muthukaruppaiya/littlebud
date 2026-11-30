@@ -48,7 +48,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       end: addDays(birth, -6 * 7),
       bookBy: addDays(birth, -16 * 7),
       icon: HeartHandshake,
-      color: 'bg-sky-100 text-[#4F7EA0]',
+      color: 'bg-cream-100 text-[#6B5D52]',
     });
   }
   list.push(
@@ -60,7 +60,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       end: addDays(birth, 15),
       bookBy: mode === 'expecting' ? addDays(birth, -14 * 7) : undefined,
       icon: Baby,
-      color: 'bg-blush-100 text-blush-600',
+      color: 'bg-gold-100 text-gold-600',
     },
     {
       id: 'three',
@@ -69,7 +69,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       start: addDays(addMonths(birth, 3), -7),
       end: addDays(addMonths(birth, 3), 21),
       icon: Sparkles,
-      color: 'bg-butter-100 text-[#9a7414]',
+      color: 'bg-gold-100 text-[#7A5E33]',
     },
     {
       id: 'sitter',
@@ -78,7 +78,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       start: addMonths(birth, 6),
       end: addMonths(birth, 8),
       icon: Sparkles,
-      color: 'bg-sage-100 text-sage-600',
+      color: 'bg-taupe-100 text-taupe-600',
     },
     {
       id: 'cakesmash',
@@ -88,7 +88,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       end: addDays(addMonths(birth, 12), 30),
       bookBy: addMonths(birth, 10),
       icon: Cake,
-      color: 'bg-blush-100 text-blush-500',
+      color: 'bg-gold-100 text-gold-500',
     },
     {
       id: 'family',
@@ -97,7 +97,7 @@ function buildPlan(mode: Mode, date: Date): Milestone[] {
       start: addMonths(birth, 12),
       end: addMonths(birth, 24),
       icon: Users,
-      color: 'bg-sage-100 text-sage-600',
+      color: 'bg-taupe-100 text-taupe-600',
     },
   );
   return list;
@@ -200,7 +200,7 @@ export function Planner() {
                     onClick={() => setMode(v)}
                     aria-pressed={mode === v}
                     className={`rounded-xl px-3 py-3 text-sm font-bold transition-all duration-300 ${
-                      mode === v ? 'bg-white text-blush-600 shadow-soft' : 'text-cocoa-500 hover:text-cocoa-700'
+                      mode === v ? 'bg-white text-gold-600 shadow-soft' : 'text-cocoa-500 hover:text-cocoa-700'
                     }`}
                   >
                     {l}
@@ -223,8 +223,8 @@ export function Planner() {
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aadhya" className="input" maxLength={30} />
             </label>
 
-            <div className="rounded-2xl bg-blush-100/70 p-4 text-sm leading-relaxed text-cocoa-600">
-              <Heart className="mb-1 inline h-4 w-4 text-blush-500" /> Newborn dates are limited each month — reserving during pregnancy is the
+            <div className="rounded-2xl bg-gold-100/70 p-4 text-sm leading-relaxed text-cocoa-600">
+              <Heart className="mb-1 inline h-4 w-4 text-gold-500" /> Newborn dates are limited each month — reserving during pregnancy is the
               surest way to get your spot.
             </div>
 
@@ -240,9 +240,9 @@ export function Planner() {
             {valid ? (
               <>
                 <Reveal as="h2" className="text-3xl font-medium sm:text-4xl">
-                  The photo plan for <span className="italic text-blush-500">{who}</span>
+                  The photo plan for <span className="italic text-gold-500">{who}</span>
                 </Reveal>
-                <ol className="relative mt-10 space-y-6 before:absolute before:bottom-4 before:left-[27px] before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-blush-300 before:via-butter-300 before:to-sage-300">
+                <ol className="relative mt-10 space-y-6 before:absolute before:bottom-4 before:left-[27px] before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-gold-300 before:via-gold-300 before:to-taupe-300">
                   {plan.map((m, i) => {
                     const st = statusOf(m, today);
                     const days = Math.ceil((m.start.getTime() - today.getTime()) / DAY);
@@ -258,14 +258,14 @@ export function Planner() {
                         </span>
                         <div
                           className={`rounded-4xl bg-white p-6 ring-1 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft ${
-                            st === 'now' || st === 'book' ? 'ring-2 ring-blush-300' : 'ring-cocoa-700/5'
+                            st === 'now' || st === 'book' ? 'ring-2 ring-gold-300' : 'ring-cocoa-700/5'
                           } ${st === 'past' ? 'opacity-60' : ''}`}
                         >
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
                               <h3 className="text-2xl font-medium">{m.title}</h3>
                               <p className="mt-1 flex items-center gap-2 text-sm font-bold text-cocoa-500">
-                                <CalendarDays className="h-4 w-4 text-blush-500" />
+                                <CalendarDays className="h-4 w-4 text-gold-500" />
                                 {fmt(m.start)} – {fmt(m.end)}
                               </p>
                             </div>
@@ -273,7 +273,7 @@ export function Planner() {
                           </div>
                           <p className="mt-3 leading-relaxed text-cocoa-500">{m.why}</p>
                           {m.bookBy && st === 'upcoming' && (
-                            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-butter-100 px-3 py-1 text-xs font-extrabold text-[#9a7414]">
+                            <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-gold-100 px-3 py-1 text-xs font-extrabold text-[#7A5E33]">
                               <Clock className="h-3.5 w-3.5" /> Best to reserve by {fmt(m.bookBy)}
                             </p>
                           )}
@@ -290,7 +290,7 @@ export function Planner() {
               </>
             ) : (
               <div className="card grid place-items-center p-12 text-center">
-                <p className="font-hand text-3xl text-blush-500">pick a date to begin ♡</p>
+                <p className="font-hand text-3xl text-gold-500">pick a date to begin ♡</p>
               </div>
             )}
           </div>
@@ -304,8 +304,8 @@ export function Planner() {
 
 function StatusChip({ st, days }: { st: ReturnType<typeof statusOf>; days: number }) {
   const map = {
-    now: { cls: 'bg-blush-500 text-white', text: 'Perfect time — now!', I: Sparkles },
-    book: { cls: 'bg-blush-100 text-blush-600', text: `Book now · in ${days} days`, I: Clock },
+    now: { cls: 'bg-gold-500 text-white', text: 'Perfect time — now!', I: Sparkles },
+    book: { cls: 'bg-gold-100 text-gold-600', text: `Book now · in ${days} days`, I: Clock },
     upcoming: { cls: 'bg-cream-200 text-cocoa-600', text: `In ${days} days`, I: Clock },
     past: { cls: 'bg-cream-200 text-cocoa-400', text: 'Window passed', I: CheckCircle2 },
   }[st];

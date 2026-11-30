@@ -10,7 +10,7 @@ export function NotFound() {
       <Blobs />
       <div className="relative">
         <BudMark className="mx-auto h-24 w-24 animate-wiggle" />
-        <p className="mt-6 font-hand text-3xl text-blush-500">oops, this little bud wandered off…</p>
+        <p className="mt-6 font-hand text-3xl text-gold-500">oops, this little bud wandered off…</p>
         <h1 className="mt-2 text-6xl font-medium sm:text-7xl">404</h1>
         <p className="mx-auto mt-4 max-w-md text-cocoa-500">The page you’re looking for doesn’t exist. Let’s get you back somewhere cosy.</p>
         <Link to="/" className="btn-primary mt-8">

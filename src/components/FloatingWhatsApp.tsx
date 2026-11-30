@@ -48,7 +48,7 @@ export function FloatingWhatsApp() {
         >
           <X className="h-4 w-4" />
         </button>
-        <p className="font-hand text-xl leading-tight text-blush-500">Hi there! 👋</p>
+        <p className="font-hand text-xl leading-tight text-gold-600">Hi there! 👋</p>
         <p className="mt-1 text-sm text-cocoa-500">
           Expecting or have a little one? Ask {SITE.photographer.split(' ')[0]} about dates & packages.
         </p>
@@ -65,13 +65,13 @@ export function FloatingWhatsApp() {
           }`}
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden>
-            <circle cx="24" cy="24" r="22" fill="none" stroke="#FBEFE3" strokeWidth="3" />
+            <circle cx="24" cy="24" r="22" fill="none" stroke="#EFE8DC" strokeWidth="3" />
             <circle
               cx="24"
               cy="24"
               r="22"
               fill="none"
-              stroke="#E89E92"
+              stroke="#A8834C"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={C}
@@ -86,9 +86,9 @@ export function FloatingWhatsApp() {
           target="_blank"
           rel="noopener"
           aria-label="Chat with us on WhatsApp"
-          className="group relative grid h-16 w-16 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_14px_34px_-10px_rgba(37,211,102,.9)] transition-transform duration-300 hover:scale-110"
+          className="group relative grid h-16 w-16 place-items-center rounded-full bg-cocoa-900 text-gold-300 ring-1 ring-gold-400/40 shadow-[0_18px_40px_-14px_rgba(26,21,18,.8)] transition-transform duration-300 hover:scale-110"
         >
-          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-[#25D366]" aria-hidden />
+          <span className="absolute inset-0 animate-pulse-ring rounded-full bg-gold-400/50" aria-hidden />
           <WhatsAppIcon className="relative h-8 w-8 transition-transform duration-300 group-hover:rotate-12" />
         </a>
       </div>

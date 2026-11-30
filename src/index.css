@@ -12,26 +12,33 @@
   }
   h1, h2, h3, h4 {
     @apply font-display text-cocoa-800;
-    font-variation-settings: 'SOFT' 100, 'WONK' 0;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
     font-optical-sizing: auto;
     font-kerning: normal;
     font-feature-settings: 'kern', 'liga', 'calt', 'ss01';
     letter-spacing: -0.022em;
     text-wrap: balance;
   }
-  /* Playful "wonky" Fraunces italics for accent words */
+  /* Classic, refined Fraunces italics for accent words */
   .font-display em,
   h1 em, h2 em, h3 em {
-    font-variation-settings: 'SOFT' 100, 'WONK' 1;
-    font-weight: 400;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+    font-weight: 300;
     letter-spacing: -0.01em;
+  }
+  /* Accent lines: light serif italic */
+  .font-hand {
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.005em;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
   }
   p { text-wrap: pretty; }
   ::selection {
-    @apply bg-blush-200 text-cocoa-900;
+    @apply bg-gold-200 text-cocoa-900;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-blush-400 ring-offset-2 ring-offset-cream-100;
+    @apply outline-none ring-2 ring-gold-400 ring-offset-2 ring-offset-cream-100;
   }
 }
 
@@ -43,34 +50,45 @@
     @apply py-20 md:py-28;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.22em] text-blush-600;
+    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-gold-600;
   }
+  /* Buttons: tracked uppercase, a champagne light sweep on hover; position is left to the magnetic effect */
   .btn {
-    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold
-      transition-all duration-300 ease-out will-change-transform active:scale-[.97];
+    @apply relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full px-8 py-3.5
+      text-[12px] font-medium uppercase tracking-[0.18em]
+      transition-[background-color,border-color,color,box-shadow] duration-500 ease-out;
   }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, rgba(241, 221, 179, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn:hover::after { transform: translateX(120%); }
   .btn-primary {
-    @apply btn bg-blush-500 text-white shadow-[0_12px_30px_-10px_rgba(217,123,111,.8)]
-      hover:-translate-y-0.5 hover:bg-blush-600 hover:shadow-[0_18px_36px_-12px_rgba(189,95,85,.85)];
+    @apply btn bg-cocoa-900 text-cream-50 shadow-[0_16px_36px_-16px_rgba(26,21,18,.7)]
+      hover:bg-gold-600 hover:shadow-[0_20px_40px_-16px_rgba(138,106,59,.7)];
   }
   .btn-ghost {
-    @apply btn border-2 border-cocoa-700/15 bg-white/60 text-cocoa-700 backdrop-blur
-      hover:-translate-y-0.5 hover:border-blush-300 hover:bg-white;
+    @apply btn border border-cocoa-800/25 bg-transparent text-cocoa-800
+      hover:border-gold-500 hover:text-gold-700;
   }
   .btn-wa {
-    @apply btn bg-[#25D366] text-white shadow-[0_12px_30px_-12px_rgba(37,211,102,.8)]
-      hover:-translate-y-0.5 hover:bg-[#1ebe5b];
+    @apply btn-primary;
   }
   .card {
     @apply rounded-4xl bg-white/80 shadow-soft ring-1 ring-cocoa-700/5 backdrop-blur;
   }
   .input {
     @apply w-full rounded-2xl border-2 border-cream-300 bg-cream-50 px-4 py-3 text-cocoa-700 placeholder:text-cocoa-300
-      transition focus:border-blush-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blush-100;
+      transition focus:border-gold-300 focus:bg-white focus:outline-none focus:ring-4 focus:ring-gold-100;
   }
   .link-underline {
     @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:origin-right
-      after:scale-x-0 after:rounded-full after:bg-blush-400 after:transition-transform after:duration-300
+      after:scale-x-0 after:rounded-full after:bg-gold-500 after:transition-transform after:duration-300
       hover:after:origin-left hover:after:scale-x-100;
   }
 }
@@ -141,9 +159,9 @@
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #fff8f1; }
-::-webkit-scrollbar-thumb { background: #f1bdb2; border-radius: 99px; border: 2px solid #fff8f1; }
-::-webkit-scrollbar-thumb:hover { background: #e89e92; }
+::-webkit-scrollbar-track { background: #f7f3ec; }
+::-webkit-scrollbar-thumb { background: #cfc6ba; border-radius: 99px; border: 2px solid #f7f3ec; }
+::-webkit-scrollbar-thumb:hover { background: #a8834c; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
@@ -159,6 +177,8 @@
   .reveal { opacity: 1; transform: none; }
   .reveal :is(h1, h2) { filter: none; letter-spacing: -0.022em; }
   .img-curtain > * { clip-path: none; }
+  .gold-rule { transform: none; }
+  .text-shimmer { animation: none; }
 }
 
 /* ---------- Lenis smooth scroll ---------- */
@@ -170,13 +190,14 @@ html.lenis, html.lenis body { height: auto; }
 /* ---------- Custom cursor ---------- */
 .cursor-ring[data-state='hover'] {
   width: 4rem; height: 4rem;
-  background: rgba(241, 189, 178, 0.25);
-  border-color: rgba(217, 123, 111, 0.4);
+  background: rgba(196, 165, 116, 0.12);
+  border-color: rgba(168, 131, 76, 0.55);
 }
 .cursor-ring[data-state='label'] {
   width: 6rem; height: 6rem;
-  background: #d97b6f;
-  border-color: transparent;
+  background: rgba(26, 21, 18, 0.88);
+  border-color: rgba(196, 165, 116, 0.6);
+  backdrop-filter: blur(4px);
 }
 .cursor-ring[data-state='label'] .cursor-label { opacity: 1; }
 
@@ -187,5 +208,36 @@ html.lenis, html.lenis body { height: auto; }
 /* Outline display text */
 .text-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px #45342f;
+  -webkit-text-stroke: 1.5px #3d3430;
 }
+
+/* Champagne-gold shimmer for accent words */
+.text-shimmer {
+  background: linear-gradient(110deg, #8a6a3b 0%, #b8955e 35%, #ecd7a8 50%, #b8955e 65%, #8a6a3b 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 7s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+/* Hairline gold rule that draws in when its reveal enters */
+.gold-rule {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a8834c 20%, #a8834c 80%, transparent);
+  transform: scaleX(0);
+  transition: transform 1.4s cubic-bezier(0.7, 0, 0.2, 1) calc(var(--d, 0ms) + 300ms);
+}
+.reveal.is-in .gold-rule { transform: scaleX(1); }
+
+/* Camera-shutter page transition */
+.shutter { position: fixed; inset: 0; z-index: 150; pointer-events: none; }
+.shutter-blade { position: absolute; left: 0; right: 0; height: 50.5%; background: #1a1512; }
+.shutter-blade.top { top: 0; transform-origin: top; }
+.shutter-blade.bottom { bottom: 0; transform-origin: bottom; }
+.shutter-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #c4a574; transform-origin: center; }
