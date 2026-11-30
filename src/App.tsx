@@ -4,7 +4,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { BudMark } from './components/Icons';
-import { useGlobalReveal } from './hooks/useMotion';
+import { useGlobalReveal, useImageFade } from './hooks/useMotion';
 import { Cursor } from './components/Cursor';
 import { Shutter } from './components/Shutter';
 import { Preloader } from './components/Preloader';
@@ -50,6 +50,7 @@ function Loader() {
 function Shell() {
   const { pathname } = useLocation();
   useGlobalReveal();
+  useImageFade();
   useEffect(() => {
     startSmoothScroll();
   }, []);

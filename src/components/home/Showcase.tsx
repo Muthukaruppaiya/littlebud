@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { gsap, reducedMotion } from '../../lib/smooth';
 import { FEATURE, PHOTOS } from '../../data/photos';
+import type { Photo } from '../../types';
+import { Album } from '../Album';
 
 /** True on a desktop-sized screen with a mouse. Re-evaluated live, so a phone,
  *  a tablet or a resized window always gets the touch-friendly version. */
@@ -86,7 +88,7 @@ export function FrameReveal({
         <span className="fr-left">{left}</span>
         <span className="fr-right">{right}</span>
       </div>
-      <p className="fr-cap absolute inset-x-0 bottom-[10vh] text-center font-display text-[clamp(2rem,4.5vw,4rem)] font-light italic text-ivory-50 opacity-0">
+      <p className="fr-cap t-h2 absolute inset-x-0 bottom-[10vh] text-center italic text-ivory-50 opacity-0">
         {caption}
       </p>
     </section>
@@ -165,7 +167,7 @@ export function CollectionIndex() {
                 >
                   {c.title}
                 </span>
-                <span className="ml-auto hidden text-[11px] uppercase tracking-[0.28em] text-cocoa-400 sm:block">{c.note}</span>
+                <span className="t-label ml-auto hidden text-cocoa-400 sm:block">{c.note}</span>
                 {!fine && (
                   <span
                     className={`ml-auto shrink-0 overflow-hidden rounded-2xl shadow-soft transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] sm:ml-0 ${
@@ -210,80 +212,235 @@ export function CollectionIndex() {
 }
 
 /* ════════════════════════════════════════════════════════════════════════
-   Image trail: moving the cursor leaves a trail of studio photos that pop in
-   and drift away. On touch screens they appear on their own while in view.
+   Image trail: photos follow the cursor (desktop) or the finger (phones).
+   The pointer is eased every frame, so the trail glides along a smooth path
+   even when touch events are sparse. While idle, a fan of prints and a
+   "touch & drag" hint fill the space; they fade away on the first touch.
    ════════════════════════════════════════════════════════════════════════ */
 const TRAIL = PHOTOS.map((p) => p.src);
-const POOL = 10;
+const POOL = 12;
+const FAN = ['golden-carriage', 'maternity-saree', 'cake-smash-bath'];
 
 export function ImageTrail() {
   const root = useRef<HTMLElement>(null);
   const fine = useHoverDesktop();
   const [motion] = useState(() => !reducedMotion());
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     if (!motion || !root.current) return;
     const el = root.current;
     const items = Array.from(el.querySelectorAll<HTMLImageElement>('.trail-img'));
+
+    // Warm every trail photo just before the section scrolls in, so none flashes in blank
+    const pre = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        pre.disconnect();
+        TRAIL.forEach((src) => {
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = src;
+        });
+      },
+      { rootMargin: '600px 0px' },
+    );
+    pre.observe(el);
+
     let n = 0;
     let z = 1;
-    let last = { x: -999, y: -999 };
+    let inside = false;
+    let activeNow = false;
+    let idle = 0;
+    const target = { x: 0, y: 0 };
+    const cur = { x: 0, y: 0 };
+    const last = { x: -999, y: -999 };
+    const gap = () => (window.innerWidth < 768 ? 85 : 125);
 
-    const spawn = (x: number, y: number) => {
+    const spawn = (x: number, y: number, dx: number) => {
       const img = items[n % POOL];
       img.src = TRAIL[n % TRAIL.length];
       n++;
+      const r = gsap.utils.clamp(-14, 14, dx * 0.12 + gsap.utils.random(-5, 5));
       gsap.killTweensOf(img);
-      gsap.set(img, { x, y, xPercent: -50, yPercent: -50, zIndex: z++, opacity: 1, scale: 0.4, rotation: gsap.utils.random(-12, 12) });
+      gsap.set(img, { x, y, xPercent: -50, yPercent: -50, zIndex: z++, opacity: 0, scale: 0.55, rotation: r * 0.4, force3D: true });
       gsap
         .timeline()
-        .to(img, { scale: 1, duration: 0.5, ease: 'expo.out' })
-        .to(img, { opacity: 0, scale: 0.85, y: y + 60, duration: 0.9, ease: 'power2.in' }, 0.75);
+        .to(img, { opacity: 1, scale: 1, rotation: r, duration: 0.65, ease: 'expo.out' })
+        .to(img, { opacity: 0, scale: 0.82, y: y + 60, rotation: r * 1.8, duration: 1.1, ease: 'power2.inOut' }, 0.85);
     };
 
-    // Photos appear only where the pointer is: the mouse on a computer, the finger on
-    // a phone (a tap drops one; dragging or scrolling over the section leaves a trail)
-    const at = (clientX: number, clientY: number, gap: number) => {
+    // Eased follow: the trail point glides toward the pointer every frame
+    const tick = () => {
+      if (!inside) return;
+      const px = cur.x;
+      cur.x += (target.x - cur.x) * 0.2;
+      cur.y += (target.y - cur.y) * 0.2;
+      if (Math.hypot(cur.x - last.x, cur.y - last.y) > gap()) {
+        last.x = cur.x;
+        last.y = cur.y;
+        spawn(cur.x, cur.y, (cur.x - px) * 6);
+      }
+    };
+    gsap.ticker.add(tick);
+
+    const wake = () => {
+      if (!activeNow) {
+        activeNow = true;
+        setActive(true);
+      }
+      clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        activeNow = false;
+        setActive(false);
+      }, 3500);
+    };
+
+    const point = (cx: number, cy: number, jump: boolean) => {
       const r = el.getBoundingClientRect();
-      const x = clientX - r.left;
-      const y = clientY - r.top;
-      if (x < 0 || y < 0 || x > r.width || y > r.height) return;
-      if (Math.hypot(x - last.x, y - last.y) < gap) return;
-      last = { x, y };
-      spawn(x, y);
+      const x = cx - r.left;
+      const y = cy - r.top;
+      if (x < 0 || y < 0 || x > r.width || y > r.height) {
+        inside = false;
+        return;
+      }
+      if (!inside || jump) {
+        cur.x = x;
+        cur.y = y;
+      }
+      target.x = x;
+      target.y = y;
+      inside = true;
+      wake();
     };
-    const mouse = (e: PointerEvent) => e.pointerType !== 'touch' && at(e.clientX, e.clientY, 110);
-    const touch = (e: TouchEvent) => {
-      const t = e.touches[0];
-      if (t) at(t.clientX, t.clientY, 70);
-    };
+
+    const mouse = (e: PointerEvent) => e.pointerType !== 'touch' && point(e.clientX, e.clientY, false);
+    const leave = (e: PointerEvent) => e.pointerType !== 'touch' && (inside = false);
     const touchStart = (e: TouchEvent) => {
-      last = { x: -999, y: -999 };
-      touch(e);
+      const t = e.touches[0];
+      if (!t) return;
+      point(t.clientX, t.clientY, true);
+      last.x = cur.x;
+      last.y = cur.y;
+      spawn(cur.x, cur.y, 0); // a tap drops a photo right under the finger
     };
+    const touchMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (t) point(t.clientX, t.clientY, false);
+    };
+    const touchEnd = () => (inside = false);
+
     el.addEventListener('pointermove', mouse);
+    el.addEventListener('pointerleave', leave);
     el.addEventListener('touchstart', touchStart, { passive: true });
-    el.addEventListener('touchmove', touch, { passive: true });
+    el.addEventListener('touchmove', touchMove, { passive: true });
+    el.addEventListener('touchend', touchEnd);
     return () => {
+      pre.disconnect();
+      gsap.ticker.remove(tick);
+      clearTimeout(idle);
       el.removeEventListener('pointermove', mouse);
+      el.removeEventListener('pointerleave', leave);
       el.removeEventListener('touchstart', touchStart);
-      el.removeEventListener('touchmove', touch);
+      el.removeEventListener('touchmove', touchMove);
+      el.removeEventListener('touchend', touchEnd);
     };
   }, [motion]);
 
   return (
-    <section ref={root} className="relative grid min-h-[85svh] place-items-center overflow-hidden border-y border-black/[0.06] bg-cream-50">
+    <section ref={root} className="relative grid min-h-[78svh] place-items-center overflow-hidden border-y border-black/[0.06] bg-cream-50 md:min-h-[85svh]">
+      {/* Idle state: a fanned hand of prints, floating gently */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 top-[9%] flex justify-center transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] md:top-[7%] ${
+          active ? 'translate-y-6 scale-90 opacity-0' : 'opacity-100'
+        }`}
+      >
+        {FAN.map((id, i) => (
+          <span
+            key={id}
+            className="trail-fan relative -mx-3 block w-24 bg-white p-1.5 pb-4 shadow-lift sm:w-28 md:-mx-4 md:w-36"
+            style={{ '--r': `${(i - 1) * 11}deg`, transform: `rotate(${(i - 1) * 11}deg) translateY(${i === 1 ? -10 : 6}px)`, animationDelay: `${-i * 1.6}s`, zIndex: i === 1 ? 2 : 1 } as React.CSSProperties}
+          >
+            <img src={FEATURE.byId(id)} alt="" className="aspect-[4/5] w-full object-cover" />
+          </span>
+        ))}
+      </div>
+
       {Array.from({ length: POOL }).map((_, i) => (
-        <img key={i} aria-hidden alt="" className="trail-img pointer-events-none absolute left-0 top-0 h-56 w-44 rounded-2xl object-cover opacity-0 shadow-lift sm:h-72 sm:w-56" />
+        <img
+          key={i}
+          aria-hidden
+          alt=""
+          decoding="async"
+          className="trail-img pointer-events-none absolute left-0 top-0 h-52 w-40 rounded-md border-[5px] border-white object-cover opacity-0 shadow-lift will-change-transform sm:h-72 sm:w-56 sm:border-[7px]"
+        />
       ))}
-      <div className="pointer-events-none relative px-6 text-center mix-blend-difference" style={{ zIndex: 100000 }}>
-        <p className="text-[11px] uppercase tracking-[0.34em] text-white/80">{fine ? 'move your cursor' : 'touch & drag'}</p>
-        <h2 className="mt-5 font-display text-[clamp(3rem,9vw,9rem)] font-light leading-[0.92] tracking-[-0.04em] !text-white">
+
+      {/* No z-index on this wrapper: the heading must blend with the photos behind it */}
+      <div className="pointer-events-none relative px-6 text-center">
+        <h2 className="t-display relative mt-24 mix-blend-difference !text-white md:mt-28" style={{ zIndex: 100000 }}>
           Every tiny
           <br />
           <em>moment, kept.</em>
         </h2>
+        <span
+          style={{ zIndex: 100001 }}
+          className={`t-label relative mt-8 inline-flex items-center gap-3 rounded-full border border-black/10 bg-white/80 px-5 py-2.5 text-cocoa-600 shadow-soft backdrop-blur transition-all duration-700 ${
+            active ? 'translate-y-3 opacity-0' : 'opacity-100'
+          }`}
+        >
+          <span className="trail-hand inline-block text-base leading-none">{fine ? '↔' : '☝'}</span>
+          {fine ? 'move your cursor' : 'touch & drag'}
+        </span>
       </div>
     </section>
+  );
+}
+
+
+/* ════════════════════════════════════════════════════════════════════════
+   Album on the home page: the book rises from lying flat on a table as the
+   section scrolls in, opens its cover by itself, and loose prints drift
+   around it (desktop). Pages turn by scrolling / swiping over the album.
+   ════════════════════════════════════════════════════════════════════════ */
+const LOOSE = [
+  { id: 'silhouette-bw', cls: 'left-[3%] top-[8%] w-44 -rotate-[9deg]', speed: -60 },
+  { id: 'twins-peacock', cls: 'right-[4%] top-[18%] w-52 rotate-[7deg]', speed: -110 },
+  { id: 'one-crawl', cls: 'bottom-[10%] left-[6%] w-40 rotate-[5deg]', speed: -150 },
+];
+
+export function AlbumShowcase({ photos, onOpen }: { photos: Photo[]; onOpen: (i: number) => void }) {
+  const root = useRef<HTMLDivElement>(null);
+  const [motion] = useState(() => !reducedMotion());
+
+  useLayoutEffect(() => {
+    if (!motion || !root.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.alb-rise',
+        { rotateX: 32, y: 140, scale: 0.9, transformOrigin: '50% 100%' },
+        { rotateX: 0, y: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'top 25%', scrub: 0.8 } },
+      );
+      gsap.utils.toArray<HTMLElement>('.alb-loose').forEach((el) => {
+        gsap.fromTo(el, { y: 0 }, { y: Number(el.dataset.speed), ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+    }, root);
+    return () => ctx.revert();
+  }, [motion]);
+
+  return (
+    <div ref={root} className="relative" style={{ perspective: '1600px' }}>
+      {/* Soft spotlight on the "table" */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-[70%] w-[80%] -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(220,195,152,.28),transparent)] blur-2xl" />
+      {LOOSE.map((l) => (
+        <figure key={l.id} aria-hidden data-speed={l.speed} className={`alb-loose pointer-events-none absolute z-0 hidden bg-white p-2 pb-7 shadow-lift xl:block ${l.cls}`}>
+          <img src={FEATURE.byId(l.id)} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+        </figure>
+      ))}
+      <div className="alb-rise relative z-10 will-change-transform">
+        <Album photos={photos} chapters={false} onOpen={onOpen} autoOpen className="bg-transparent py-6 md:py-8" />
+      </div>
+    </div>
   );
 }

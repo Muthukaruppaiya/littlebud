@@ -8,7 +8,7 @@ import { LightboxModal } from '../components/LightboxModal';
 import { InstagramIcon } from '../components/Icons';
 import { HeroVideo } from '../components/home/HeroVideo';
 import { HorizontalGallery, ParallaxImage, ScrollText, StackedSessions } from '../components/home/Motion';
-import { CollectionIndex, FrameReveal, ImageTrail } from '../components/home/Showcase';
+import { AlbumShowcase, CollectionIndex, FrameReveal, ImageTrail } from '../components/home/Showcase';
 import { FEATURE, HOME_PICKS } from '../data/photos';
 import { REELS } from '../data/reels';
 import { SITE } from '../data/site';
@@ -17,6 +17,7 @@ import { useIntroDone } from '../lib/intro';
 export function Home() {
   const ready = useIntroDone();
   const [lb, setLb] = useState<number | null>(null);
+  const [albumLb, setAlbumLb] = useState<number | null>(null);
 
   return (
     <>
@@ -71,7 +72,7 @@ export function Home() {
             <ParallaxImage src={FEATURE.about} alt="Mother holding her smiling baby girl — studio portrait by Chandini Ramesh" className="aspect-[4/5] rounded-[2rem] shadow-lift" />
             <Reveal dir="right" delay={300} className="lux-frame absolute -bottom-10 -right-4 w-40 rotate-3 rounded-3xl bg-cream-200 p-2.5 shadow-lift sm:-right-12 sm:w-52">
               <img src={FEATURE.byId('silhouette')} alt="Family silhouette in a moon circle" loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
-              <p className="py-2 text-center font-hand text-xl text-cocoa-600">under the moon ♡</p>
+              <p className="py-2 text-center t-script text-cocoa-600">under the moon ♡</p>
             </Reveal>
             <div className="absolute -left-8 -top-8 -z-10 h-44 w-44 rounded-full border border-gold-400/25" aria-hidden />
           </div>
@@ -93,6 +94,27 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* The album: rises into view, opens itself, pages turn over the album */}
+      <section className="section relative overflow-hidden bg-cream-50">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="The album"
+            title="Turn the pages of"
+            accent="our little stories"
+            text="Scroll or swipe over the album to turn its pages — tap any photo to see it up close."
+          />
+        </div>
+        <div className="mt-6">
+          <AlbumShowcase photos={HOME_PICKS} onOpen={setAlbumLb} />
+        </div>
+        <Reveal className="mt-4 text-center">
+          <Link to="/gallery" className="btn-ghost group">
+            Open the full album <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
+      </section>
+      <LightboxModal photos={HOME_PICKS} index={albumLb} onChange={setAlbumLb} />
 
       {/* Collections index with a floating preview */}
       <CollectionIndex />

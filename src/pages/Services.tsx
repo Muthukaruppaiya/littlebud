@@ -117,10 +117,10 @@ export function Services() {
               </div>
 
               <div>
-                <Reveal as="p" className="font-hand text-2xl text-gold-500">
+                <Reveal as="p" className="t-script text-gold-500">
                   0{i + 1} — {s.tagline}
                 </Reveal>
-                <Reveal as="h2" delay={80} className="mt-2 text-4xl font-medium sm:text-5xl">
+                <Reveal as="h2" delay={80} className="t-h2 mt-2">
                   {s.short}
                 </Reveal>
                 <Reveal delay={140} className="mt-5 flex flex-wrap gap-2">
@@ -132,10 +132,10 @@ export function Services() {
                 </Reveal>
 
                 <Reveal delay={260} className="mt-7 rounded-3xl bg-cream-200 p-6 ring-1 ring-black/[0.06]">
-                  <h3 className="font-sans text-sm font-medium uppercase tracking-[.16em] text-cocoa-400">What’s included</h3>
+                  <h3 className="font-sans text-sm uppercase tracking-[0.3em] text-cocoa-400">What’s included</h3>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                     {s.includes.map((x) => (
-                      <li key={x} className="flex gap-3 text-[15px] font-semibold text-cocoa-600">
+                      <li key={x} className="flex gap-3 text-[15px] font-medium text-cocoa-600">
                         <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-taupe-100 text-taupe-600">
                           <Check className="h-3.5 w-3.5" strokeWidth={3} />
                         </span>
@@ -146,7 +146,7 @@ export function Services() {
                 </Reveal>
 
                 <Reveal delay={320} className="mt-4 rounded-3xl bg-gold-100/70 p-6">
-                  <h3 className="flex items-center gap-2 font-sans text-sm font-medium uppercase tracking-[.16em] text-gold-500">
+                  <h3 className="flex items-center gap-2 font-sans text-sm uppercase tracking-[0.3em] text-gold-500">
                     <Lightbulb className="h-4 w-4" /> Good to know
                   </h3>
                   <ul className="mt-3 space-y-2 text-[15px] text-cocoa-600">
@@ -182,7 +182,7 @@ export function Services() {
             <ShoppingBag className="h-9 w-9" />
           </span>
           <div className="flex-1">
-            <h2 className="text-3xl font-medium">Packages & prices live in our WhatsApp catalogue</h2>
+            <h2 className="text-3xl">Packages & prices live in our WhatsApp catalogue</h2>
             <p className="mt-2 text-cocoa-500">Always up to date — browse every package, add-on and offer in one tap.</p>
           </div>
           <a href={SITE.catalogueUrl} target="_blank" rel="noopener" className="btn-wa shrink-0">

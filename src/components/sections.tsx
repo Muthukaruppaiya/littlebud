@@ -39,12 +39,12 @@ export function SessionCard({ s, i }: { s: Session; i: number }) {
           <span className={`absolute left-3 top-3 grid h-11 w-11 place-items-center rounded-full ${s.tint.bg} ${s.tint.text} shadow-md`}>
             <SessionIcon name={s.icon} className="h-5 w-5" />
           </span>
-          <span className="absolute bottom-3 left-3 rounded-full bg-ink-900/55 ring-1 ring-white/15 text-ivory-50 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] backdrop-blur">
+          <span className="absolute bottom-3 left-3 rounded-full bg-ink-900/55 ring-1 ring-white/15 text-ivory-50 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.3em] backdrop-blur">
             {s.idealAge}
           </span>
         </div>
         <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
-          <h3 className="text-2xl font-medium">{s.name}</h3>
+          <h3 className="text-2xl">{s.name}</h3>
           <p className="mt-2 flex-1 text-[15px] leading-relaxed text-cocoa-500">{s.tagline}</p>
           <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-gold-600">
             Explore session
@@ -98,11 +98,11 @@ export function Stat({ end, suffix = '', decimals = 0, label }: { end: number; s
   const { ref, val } = useCountUp(end);
   return (
     <div className="text-center">
-      <p className="font-display text-5xl font-medium text-cocoa-800 md:text-6xl">
+      <p className="font-display text-5xl text-cocoa-800 md:text-6xl">
         <span ref={ref}>{val.toFixed(decimals)}</span>
         <span className="text-gold-500">{suffix}</span>
       </p>
-      <p className="mt-2 text-sm font-medium uppercase tracking-[.16em] text-cocoa-400">{label}</p>
+      <p className="mt-2 text-sm font-medium uppercase tracking-[0.3em] text-cocoa-400">{label}</p>
     </div>
   );
 }
@@ -143,14 +143,14 @@ export function Testimonials() {
                 <Star key={s} className="h-5 w-5" />
               ))}
             </div>
-            <blockquote className="font-display text-2xl font-light leading-snug text-cocoa-700 sm:text-3xl md:text-[2.15rem]">
+            <blockquote className="t-h3 text-cocoa-700">
               “{t.quote}”
             </blockquote>
             <figcaption className="mt-8">
               <span className="font-medium text-cocoa-700">{t.name}</span>
               <span className="text-cocoa-400"> · {t.session}</span>
               {t.sample && (
-                <span className="ml-2 rounded-full bg-gold-100 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider text-gold-500">
+                <span className="ml-2 rounded-full bg-gold-100 px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.3em] text-gold-500">
                   sample — replace
                 </span>
               )}
@@ -246,11 +246,11 @@ export function CtaBanner({ image }: { image: string }) {
         <div className="absolute inset-0 bg-gradient-to-b from-ink-900/70 via-ink-900/60 to-ink-900/90" />
         <div aria-hidden className="absolute inset-4 rounded-[1.5rem] border border-gold-400/30 sm:inset-6" />
         <div className="relative mx-auto max-w-2xl">
-          <p className="font-hand text-2xl text-gold-300">they grow up so fast…</p>
-          <h2 className="mt-3 text-4xl font-light leading-tight text-ivory-50 sm:text-5xl md:text-6xl">
-            Book your little one’s <em className="text-gold-300">session today</em>
+          <p className="t-script text-gold-300">they grow up so fast…</p>
+          <h2 className="t-h2 mt-3 text-ivory-50">
+            Book your little one’s <em className="italic text-gold-300">session today</em>
           </h2>
-          <p className="mx-auto mt-6 max-w-lg text-lg font-light text-ivory-200/85">
+          <p className="t-lead mx-auto mt-6 max-w-lg text-ivory-200/85">
             Newborn dates fill up months ahead. Message us with your due date or baby’s age and we’ll hold a spot for you.
           </p>
           <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
@@ -327,12 +327,12 @@ export function InstagramFeed({ reels }: { reels: Reel[] }) {
               </span>
             </span>
             <span className="text-left leading-tight">
-              <span className="block text-sm font-semibold text-white">{handle}</span>
+              <span className="block text-sm font-medium text-white">{handle}</span>
               <span className="block text-xs text-white/80">{SITE.instagramFollowers} followers · {SITE.city}</span>
             </span>
           </a>
 
-          <h2 className="mt-7 text-[2.5rem] font-light leading-[1.05] text-white sm:text-5xl lg:text-6xl">
+          <h2 className="t-h2 mt-7 text-white">
             Join our <em className="text-[#FFD9A8]">Instagram</em> family.
           </h2>
           <p className="mt-4 max-w-sm text-white/90">Little moments, every week. Tap a reel to watch it.</p>
@@ -390,12 +390,12 @@ export function InstagramFeed({ reels }: { reels: Reel[] }) {
                       <InstagramIcon className="h-3.5 w-3.5 text-white" />
                     </span>
                   </span>
-                  <span className="truncate text-xs font-semibold text-white">{handle}</span>
+                  <span className="truncate text-xs font-medium text-white">{handle}</span>
                 </div>
-                <span className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur" aria-hidden>
+                <span className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.3em] text-white backdrop-blur" aria-hidden>
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FA7E1E]" /> Playing
                 </span>
-                <p className="absolute bottom-4 left-4 right-24 font-hand text-2xl leading-tight text-white">{r.caption}</p>
+                <p className="absolute bottom-4 left-4 right-24 t-script leading-tight text-white">{r.caption}</p>
               </a>
             );
           })}
@@ -408,7 +408,7 @@ export function InstagramFeed({ reels }: { reels: Reel[] }) {
           >
             <span>
               <InstagramIcon className="mx-auto h-10 w-10 transition-transform duration-500 group-hover:scale-110" />
-              <span className="mt-4 block font-hand text-2xl">See all reels</span>
+              <span className="mt-4 block t-script">See all reels</span>
               <span className="mt-1 block text-xs text-white/80">{SITE.instagramHandle}</span>
             </span>
           </a>

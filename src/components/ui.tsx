@@ -40,14 +40,14 @@ export function SectionHeading({
       <Reveal as="p" className="eyebrow">
         <span aria-hidden className="h-px w-8 bg-current" /> {eyebrow}
       </Reveal>
-      <Reveal as="h2" delay={80} className="mt-4 text-4xl font-medium leading-[1.08] sm:text-5xl">
+      <Reveal as="h2" delay={80} className="t-h2 mt-4">
         {title}{' '}
         {accent && (
           <span className="text-shimmer inline-block pb-1 italic">{accent}</span>
         )}
       </Reveal>
       {text && (
-        <Reveal as="p" delay={160} className="mt-6 text-lg leading-relaxed text-cocoa-500">
+        <Reveal as="p" delay={160} className="t-lead mt-6 text-cocoa-500">
           {text}
         </Reveal>
       )}
@@ -75,7 +75,7 @@ export function PageHero({
     <section className="relative overflow-hidden pb-16 pt-36 md:pb-24 md:pt-44">
       <Blobs />
       <div className="container-x relative">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1 text-sm font-semibold text-cocoa-400 animate-fade-in">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1 text-sm font-medium text-cocoa-400 animate-fade-in">
           <Link to="/" className="hover:text-gold-500">
             Home
           </Link>
@@ -87,11 +87,11 @@ export function PageHero({
         <p className="eyebrow animate-fade-in">
           <span aria-hidden className="h-px w-8 bg-current" /> {eyebrow}
         </p>
-        <h1 className="mt-4 max-w-4xl text-5xl font-medium leading-[1.03] animate-fade-in [animation-delay:.1s] sm:text-6xl lg:text-7xl">
+        <h1 className="t-h1 mt-4 max-w-4xl animate-fade-in [animation-delay:.1s]">
           {title}{' '}
           {accent && <span className="text-shimmer inline-block pb-1 italic">{accent}</span>}
         </h1>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cocoa-500 animate-fade-in [animation-delay:.2s] md:text-xl">
+        <p className="t-lead mt-6 max-w-2xl text-cocoa-500 animate-fade-in [animation-delay:.2s]">
           {text}
         </p>
         {children && <div className="mt-8 animate-fade-in [animation-delay:.3s]">{children}</div>}

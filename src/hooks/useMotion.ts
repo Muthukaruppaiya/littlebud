@@ -32,6 +32,57 @@ export function useGlobalReveal() {
   }, []);
 }
 
+/**
+ * A value derived from the scroll position (e.g. "past 320px?"). The component only
+ * re-renders when the derived value actually changes, not on every scroll frame.
+ * `derive` must return a primitive (boolean / number / string).
+ */
+export function useScrollDerived<T extends string | number | boolean>(derive: (y: number) => T): T {
+  const fn = useRef(derive);
+  fn.current = derive;
+  const [v, setV] = useState<T>(() => derive(typeof window === 'undefined' ? 0 : window.scrollY));
+  useEffect(() => {
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => setV(fn.current(window.scrollY)));
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+    };
+  }, []);
+  return v;
+}
+
+/** Calls `cb(progress 0..1, y)` once per frame while scrolling, for direct style writes (no re-render) */
+export function useScrollFrame(cb: (progress: number, y: number) => void) {
+  const fn = useRef(cb);
+  fn.current = cb;
+  useEffect(() => {
+    let raf = 0;
+    const on = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        fn.current(max > 0 ? Math.min(1, window.scrollY / max) : 0, window.scrollY);
+      });
+    };
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', on);
+      window.removeEventListener('resize', on);
+    };
+  }, []);
+}
+
 /** Current scroll position, throttled to animation frames */
 export function useScrollY() {
   const [y, setY] = useState(0);
@@ -49,6 +100,28 @@ export function useScrollY() {
     };
   }, []);
   return y;
+}
+
+/**
+ * Lazy photos anywhere on the site fade in once they have loaded, instead of
+ * popping in half-drawn. Images that are already loaded are left alone.
+ */
+export function useImageFade() {
+  useEffect(() => {
+    const ready = (img: HTMLImageElement) => img.classList.add('img-ready');
+    const prep = (img: HTMLImageElement) => {
+      img.dataset.fade = '1';
+      if (img.complete && img.naturalWidth) return;
+      img.classList.add('img-fade');
+      img.addEventListener('load', () => ready(img), { once: true });
+      img.addEventListener('error', () => ready(img), { once: true });
+    };
+    const scan = () => document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]:not([data-fade])').forEach(prep);
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => mo.disconnect();
+  }, []);
 }
 
 /** Counts up from 0 to `end` when the element first becomes visible */

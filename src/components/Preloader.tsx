@@ -70,7 +70,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
               </span>
             ))}
           </p>
-          <p className="mt-3 font-hand text-xl text-gold-300">celebrating childhood in photographs</p>
+          <p className="mt-3 t-script text-gold-300">celebrating childhood in photographs</p>
         </div>
         <span className="absolute bottom-8 right-8 font-display text-7xl tabular-nums text-gold-400/15 sm:text-9xl">{n}%</span>
       </div>

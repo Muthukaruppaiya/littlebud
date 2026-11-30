@@ -13,7 +13,7 @@
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
-    @apply font-display text-cocoa-900;
+    @apply font-display font-light text-cocoa-900;
     font-variation-settings: 'SOFT' 0, 'WONK' 0;
     font-optical-sizing: auto;
     font-kerning: normal;
@@ -45,6 +45,21 @@
 }
 
 @layer components {
+  /* ---- Type system: use these everywhere so every page reads the same ---- */
+  /* Statement headlines (hero end, gallery intro, image trail) */
+  .t-display { @apply font-display font-light; font-size: clamp(3rem, 8vw, 8rem); line-height: 0.95; letter-spacing: -0.035em; }
+  /* Page titles */
+  .t-h1 { @apply font-display font-light; font-size: clamp(2.9rem, 6.4vw, 5.75rem); line-height: 1; letter-spacing: -0.03em; }
+  /* Section titles */
+  .t-h2 { @apply font-display font-light; font-size: clamp(2.4rem, 5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.03em; }
+  /* Card / item titles */
+  .t-h3 { @apply font-display font-light; font-size: clamp(1.75rem, 3vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+  /* Handwritten-feel accent lines: light serif italic */
+  .t-script { @apply font-hand; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; }
+  /* Small uppercase labels */
+  .t-label { @apply font-sans text-[11px] font-medium uppercase tracking-[0.3em]; }
+  /* Intro paragraphs */
+  .t-lead { @apply font-sans text-lg font-light leading-relaxed md:text-xl; }
   .container-x {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
@@ -52,7 +67,7 @@
     @apply py-20 md:py-28;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-gold-600;
+    @apply inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.3em] text-gold-600;
   }
   /* Buttons: tracked uppercase, a champagne light sweep on hover; position is left to the magnetic effect */
   .btn {
@@ -147,12 +162,11 @@
 .grain::before {
   content: '';
   position: fixed;
-  inset: -50%;
+  inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.045;
-  mix-blend-mode: multiply;
-  animation: grain 0.9s steps(4) infinite;
+  /* Static and unblended: an animated, blended full-screen layer forces a repaint every frame */
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -275,8 +289,8 @@ html.lenis, html.lenis body { height: auto; }
   height: 46rem;
   margin: -23rem 0 0 -23rem;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(220, 195, 152, 0.16) 0%, rgba(220, 195, 152, 0.05) 35%, transparent 65%);
-  mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgba(220, 195, 152, 0.12) 0%, rgba(220, 195, 152, 0.04) 35%, transparent 65%);
+  will-change: transform;
 }
 
 /* Quiet ambient glow behind dark sections */
@@ -339,3 +353,100 @@ html.lenis, html.lenis body { height: auto; }
   transition: box-shadow 0.6s ease;
 }
 .lux-frame:hover::after { box-shadow: inset 0 0 0 1px rgba(176, 141, 82, 0.5); }
+
+/* ================= Photo album (gallery) ================= */
+.alb-stage { perspective: 2600px; }
+/* Spread: two pages side by side, each 3:4 */
+.alb-stage-spread {
+  --pw: min(40vw, calc((100svh - 14rem) * 0.75));
+  width: calc(var(--pw) * 2);
+  height: calc(var(--pw) * 4 / 3);
+}
+/* Single page bound at the top */
+.alb-stage-single {
+  perspective: 1800px;
+  --pw: min(84vw, calc((100svh - 15rem) * 0.75));
+  width: var(--pw);
+  height: calc(var(--pw) * 4 / 3);
+}
+.alb-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.alb-paper {
+  background-color: #fbf8f2;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(120, 100, 70, 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(120, 100, 70, 0.014) 0 1px, transparent 1px 4px);
+}
+/* Shading toward the spine */
+.alb-right::before, .alb-left::before, .alb-single::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+}
+.alb-right { border-radius: 0 6px 6px 0; }
+.alb-right::before { background: linear-gradient(90deg, rgba(60, 40, 20, 0.22) 0%, rgba(60, 40, 20, 0.06) 4%, transparent 11%); }
+.alb-left { border-radius: 6px 0 0 6px; }
+.alb-left::before { background: linear-gradient(270deg, rgba(60, 40, 20, 0.22) 0%, rgba(60, 40, 20, 0.06) 4%, transparent 11%); }
+.alb-paper.alb-single { border-radius: 2px 8px 8px 2px; }
+.alb-paper.alb-single::before { background: linear-gradient(90deg, rgba(60, 40, 20, 0.2) 0%, rgba(60, 40, 20, 0.05) 4%, transparent 10%); }
+.alb-backside { background-color: #f4efe5; }
+/* Dark linen cover with a gold foil feel */
+.alb-cover {
+  background-color: #141210;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.25) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 90% at 30% 20%, #2a2520 0%, #0d0c0b 70%);
+}
+.alb-cover::before { background: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, transparent 9%) !important; }
+/* Page lifting: darkens as it turns */
+.alb-shade { z-index: 2; background: linear-gradient(90deg, rgba(30, 20, 10, 0.05), rgba(30, 20, 10, 0.55)); }
+.alb-left .alb-shade { background: linear-gradient(270deg, rgba(30, 20, 10, 0.05), rgba(30, 20, 10, 0.55)); }
+.alb-single .alb-shade { background: linear-gradient(90deg, rgba(30, 20, 10, 0.05), rgba(30, 20, 10, 0.5)); }
+/* One soft shadow + stacked page edges under the whole book (not per page) */
+.alb-under { position: absolute; top: 0; bottom: 0; background: #f6f1e7; }
+.alb-under-r {
+  right: 0; width: 50%; border-radius: 0 6px 6px 0;
+  box-shadow: 2px 1px 0 #ebe4d6, 4px 2px 0 #e2d9c8, 6px 3px 0 #d9cfbc, 0 40px 70px -32px rgba(40, 28, 15, 0.45), 0 10px 22px -12px rgba(40, 28, 15, 0.25);
+}
+.alb-under-l {
+  left: 0; width: 50%; border-radius: 6px 0 0 6px;
+  box-shadow: -2px 1px 0 #ebe4d6, -4px 2px 0 #e2d9c8, -6px 3px 0 #d9cfbc, 0 40px 70px -32px rgba(40, 28, 15, 0.45), 0 10px 22px -12px rgba(40, 28, 15, 0.25);
+}
+.alb-under-s {
+  left: 0; right: 0; border-radius: 2px 8px 8px 2px;
+  box-shadow: 2px 1px 0 #ebe4d6, 4px 2px 0 #e2d9c8, 6px 3px 0 #d9cfbc, 0 40px 70px -32px rgba(40, 28, 15, 0.45), 0 10px 22px -12px rgba(40, 28, 15, 0.25);
+}
+/* Gold photo corners */
+.alb-corner {
+  position: absolute; width: 4.5cqw; height: 4.5cqw; min-width: 12px; min-height: 12px;
+  background: linear-gradient(135deg, #e9d3a4, #b08d52);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.alb-corner-sm { width: 7cqmin; height: 7cqmin; min-width: 10px; min-height: 10px; }
+
+/* Image trail idle state: floating fan of prints and a nudging hand */
+.trail-fan { animation: trail-float 6s ease-in-out infinite; }
+@keyframes trail-float {
+  0%, 100% { transform: rotate(var(--r)) translateY(0); }
+  50% { transform: rotate(var(--r)) translateY(-12px); }
+}
+.trail-hand { animation: trail-nudge 1.8s cubic-bezier(.45,0,.2,1) infinite; }
+@keyframes trail-nudge {
+  0%, 100% { transform: translateX(-5px); }
+  50% { transform: translateX(7px); }
+}
+@media (prefers-reduced-motion: reduce) { .trail-fan, .trail-hand { animation: none; } }
+
+/* ================= Smoothness ================= */
+/* Photos fade in once loaded instead of popping in (classes added by useImageFade) */
+img.img-fade:not(.img-ready) { opacity: 0 !important; }
+img.img-fade.img-ready { animation: img-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes img-in { from { opacity: 0; } }
+/* Phones: skip the costly full-screen grain and the heading blur-in */
+@media (hover: none) {
+  .grain::before { display: none; }
+  .reveal :is(h1, h2) { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  img.img-fade:not(.img-ready) { opacity: 1 !important; }
+  img.img-fade.img-ready { animation: none; }
+}

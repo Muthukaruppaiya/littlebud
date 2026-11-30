@@ -3,6 +3,10 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: the address bar showing/hiding resizes the viewport; don't recalculate every
+// scroll animation for that (it causes a visible jump mid-scroll)
+ScrollTrigger.config({ ignoreMobileResize: true });
+gsap.config({ force3D: true });
 
 export { gsap, ScrollTrigger };
 

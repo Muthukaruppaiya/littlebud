@@ -67,8 +67,8 @@ export function Catalogue() {
                 {String(i + 1).padStart(2, '0')}
               </span>
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <h2 className="font-display text-3xl font-medium text-white drop-shadow sm:text-4xl">{c.title}</h2>
-                <p className="mt-1 text-sm font-semibold text-white/85">{c.note}</p>
+                <h2 className="font-display text-3xl text-white drop-shadow sm:text-4xl">{c.title}</h2>
+                <p className="mt-1 text-sm font-medium text-white/85">{c.note}</p>
                 <div className="mt-4 flex translate-y-2 gap-2 opacity-90 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                   <a href={catalogueEnquiry(c.title)} target="_blank" rel="noopener" className="btn bg-white !px-4 !py-2.5 text-ink-900 hover:bg-ivory-100">
                     <WhatsAppIcon className="h-4 w-4" /> Enquire
@@ -95,7 +95,7 @@ export function Catalogue() {
             ].map(([t, d], i) => (
               <Reveal as="li" key={t} delay={i * 120} className="rounded-4xl bg-cream-50 p-8 ring-1 ring-black/[0.06]">
                 <span className="font-display text-6xl italic text-gold-400">{i + 1}</span>
-                <h3 className="mt-3 text-2xl font-medium">{t}</h3>
+                <h3 className="mt-3 text-2xl">{t}</h3>
                 <p className="mt-2 text-cocoa-500">{d}</p>
               </Reveal>
             ))}

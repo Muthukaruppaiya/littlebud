@@ -86,7 +86,7 @@ export function Cursor() {
       <div
         ref={ring}
         aria-hidden
-        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[99] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold-500/60 text-[10px] font-medium uppercase tracking-[0.25em] text-ink-900 transition-[width,height,background-color,border-color] duration-300"
+        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[99] grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-gold-500/60 text-[10px] font-medium uppercase tracking-[0.3em] text-ink-900 transition-[width,height,background-color,border-color] duration-300"
       >
         <span className="cursor-label opacity-0 transition-opacity duration-300">{label}</span>
       </div>

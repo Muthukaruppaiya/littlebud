@@ -13,7 +13,7 @@ export function Footer() {
       <div className="container-x relative pb-10 pt-20">
         {/* Big CTA line */}
         <div className="flex flex-col items-start justify-between gap-8 border-b border-black/[0.08] pb-14 md:flex-row md:items-end">
-          <h2 className="max-w-2xl text-4xl font-light leading-tight text-cocoa-900 sm:text-6xl">
+          <h2 className="t-h2 max-w-2xl text-cocoa-900">
             Let’s capture your little one’s <span className="text-shimmer inline-block pb-1 italic">tiny beginnings.</span>
           </h2>
           <div className="flex flex-wrap gap-3">
@@ -45,13 +45,13 @@ export function Footer() {
               </span>
               <span className="text-sm font-medium">
                 {SITE.instagramHandle}
-                <span className="block text-xs font-semibold text-cocoa-500/70">{SITE.instagramFollowers} followers</span>
+                <span className="block text-xs font-medium text-cocoa-500/70">{SITE.instagramFollowers} followers</span>
               </span>
             </a>
           </div>
 
           <div>
-            <h3 className="font-sans text-xs font-medium uppercase tracking-[.2em] text-gold-600">Explore</h3>
+            <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-gold-600">Explore</h3>
             <ul className="mt-5 space-y-3">
               {NAV_LINKS.map((l) => (
                 <li key={l.to}>
@@ -64,7 +64,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-sans text-xs font-medium uppercase tracking-[.2em] text-gold-600">Sessions</h3>
+            <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-gold-600">Sessions</h3>
             <ul className="mt-5 space-y-3">
               {SESSIONS.map((s) => (
                 <li key={s.id}>
@@ -77,7 +77,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-sans text-xs font-medium uppercase tracking-[.2em] text-gold-600">Visit & contact</h3>
+            <h3 className="font-sans text-xs uppercase tracking-[0.3em] text-gold-600">Visit & contact</h3>
             <ul className="mt-5 space-y-4 text-cocoa-600">
               <li className="flex gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />

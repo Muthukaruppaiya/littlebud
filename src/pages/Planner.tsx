@@ -218,7 +218,7 @@ export function Planner() {
 
             <label className="block">
               <span className="mb-2 block text-sm font-medium text-cocoa-700">
-                Baby’s name <span className="font-semibold text-cocoa-400">(optional)</span>
+                Baby’s name <span className="font-medium text-cocoa-400">(optional)</span>
               </span>
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aadhya" className="input" maxLength={30} />
             </label>
@@ -239,7 +239,7 @@ export function Planner() {
           <div>
             {valid ? (
               <>
-                <Reveal as="h2" className="text-3xl font-medium sm:text-4xl">
+                <Reveal as="h2" className="t-h3">
                   The photo plan for <span className="italic text-gold-500">{who}</span>
                 </Reveal>
                 <ol className="relative mt-10 space-y-6 before:absolute before:bottom-4 before:left-[27px] before:top-4 before:w-0.5 before:bg-gradient-to-b before:from-gold-300 before:via-gold-300 before:to-taupe-300">
@@ -263,7 +263,7 @@ export function Planner() {
                         >
                           <div className="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                              <h3 className="text-2xl font-medium">{m.title}</h3>
+                              <h3 className="text-2xl">{m.title}</h3>
                               <p className="mt-1 flex items-center gap-2 text-sm font-medium text-cocoa-500">
                                 <CalendarDays className="h-4 w-4 text-gold-500" />
                                 {fmt(m.start)} – {fmt(m.end)}
@@ -290,7 +290,7 @@ export function Planner() {
               </>
             ) : (
               <div className="card grid place-items-center p-12 text-center">
-                <p className="font-hand text-3xl text-gold-500">pick a date to begin ♡</p>
+                <p className="t-script text-gold-500">pick a date to begin ♡</p>
               </div>
             )}
           </div>

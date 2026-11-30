@@ -78,7 +78,7 @@ export function Contact() {
                   <span className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-taupe-100 text-taupe-600">
                     <CheckCircle2 className="h-10 w-10" />
                   </span>
-                  <h2 className="mt-6 text-4xl font-medium">Almost there!</h2>
+                  <h2 className="mt-6 text-4xl">Almost there!</h2>
                   <p className="mx-auto mt-3 max-w-sm text-cocoa-500">
                     WhatsApp has opened with your enquiry filled in — just press <strong>send</strong>. We can’t wait to meet your little one!
                   </p>
@@ -102,7 +102,7 @@ export function Contact() {
             ) : (
               <form onSubmit={submit} noValidate className="space-y-6">
                 <div>
-                  <h2 className="text-3xl font-medium">Booking enquiry</h2>
+                  <h2 className="text-3xl">Booking enquiry</h2>
                   <p className="mt-1 text-cocoa-500">Your details are sent straight to our WhatsApp — nothing is stored.</p>
                 </div>
 
@@ -223,7 +223,7 @@ function Field({ label, error, children }: { label: string; error?: string; chil
     <label className="block">
       <span className="mb-2 block text-sm font-medium text-cocoa-700">{label}</span>
       {children}
-      {error && <span className="mt-1.5 block text-sm font-semibold text-gold-600" role="alert">{error}</span>}
+      {error && <span className="mt-1.5 block text-sm font-medium text-gold-600" role="alert">{error}</span>}
     </label>
   );
 }
@@ -237,7 +237,7 @@ function ContactRow({ href, icon, tint, label, value, external }: { href: string
     >
       <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${tint}`}>{icon}</span>
       <span>
-        <span className="block text-xs font-medium uppercase tracking-[.14em] text-cocoa-400">{label}</span>
+        <span className="block text-xs font-medium uppercase tracking-[0.3em] text-cocoa-400">{label}</span>
         <span className="font-medium text-cocoa-700">{value}</span>
       </span>
     </a>

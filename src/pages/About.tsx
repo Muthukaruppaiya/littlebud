@@ -63,7 +63,7 @@ export function About() {
           </div>
 
           <div className="space-y-5 text-lg leading-relaxed text-cocoa-500">
-            <Reveal as="h2" className="text-4xl font-medium leading-tight sm:text-5xl">
+            <Reveal as="h2" className="t-h2">
               Little buds bloom <span className="italic text-gold-500">so fast</span>
             </Reveal>
             <Reveal as="p" delay={100}>
@@ -82,7 +82,7 @@ export function About() {
               My style is soft, warm and timeless — gentle colours, natural expressions and lots of tiny details, so your photos look just as lovely
               on your wall in twenty years as they do today.
             </Reveal>
-            <Reveal delay={340} as="p" className="font-hand text-3xl text-gold-500">
+            <Reveal delay={340} as="p" className="t-script text-gold-500">
               — {SITE.photographer}
             </Reveal>
             <Reveal delay={400} className="flex flex-wrap gap-3 pt-2">
@@ -107,7 +107,7 @@ export function About() {
                 <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold-100 text-gold-600 transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                   <I className="h-6 w-6" />
                 </span>
-                <h3 className="mt-5 text-2xl font-medium">{title}</h3>
+                <h3 className="mt-5 text-2xl">{title}</h3>
                 <p className="mt-2 leading-relaxed text-cocoa-500">{text}</p>
               </Reveal>
             ))}
@@ -128,7 +128,7 @@ export function About() {
       {/* Service area — local SEO */}
       <section className="container-x pb-10">
         <Reveal className="rounded-5xl bg-cream-200 p-8 text-center shadow-soft ring-1 ring-black/[0.06] md:p-12">
-          <h2 className="text-3xl font-medium">Newborn & baby photography across Theni district</h2>
+          <h2 className="text-3xl">Newborn & baby photography across Theni district</h2>
           <p className="mx-auto mt-3 max-w-2xl text-cocoa-500">
             Families visit us from all around — and outdoor sessions can be planned at your favourite spot.
           </p>

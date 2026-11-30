@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
 import { NAV_LINKS, SITE, waLink } from '../data/site';
 import { BudMark, InstagramIcon, WhatsAppIcon } from './Icons';
-import { useScrollY } from '../hooks/useMotion';
+import { useScrollDerived, useScrollFrame } from '../hooks/useMotion';
 import { lockScroll } from '../lib/smooth';
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -23,18 +23,23 @@ export function Logo({ light = false }: { light?: boolean }) {
 }
 
 export function Navbar() {
-  const y = useScrollY();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const lastY = useRef(0);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const progressBar = useRef<HTMLDivElement>(null);
+  const scrolled = useScrollDerived((y) => y > 24);
 
-  // Hide on scroll down, show on scroll up
-  useEffect(() => {
-    if (open) return;
-    setHidden(y > lastY.current && y > 400);
-    lastY.current = y;
-  }, [y, open]);
+  // Per-frame work writes styles directly; state only changes when "hidden" flips
+  useScrollFrame((p, y) => {
+    if (progressBar.current) progressBar.current.style.transform = `scaleX(${p})`;
+    if (!openRef.current && Math.abs(y - lastY.current) > 6) {
+      setHidden(y > lastY.current && y > 400);
+      lastY.current = y;
+    }
+  });
 
   const [prevPath, setPrevPath] = useState(pathname);
   if (prevPath !== pathname) {
@@ -49,10 +54,7 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const scrolled = y > 24;
   const onHero = pathname === '/' && !scrolled && !open;
-  const docH = typeof document !== 'undefined' ? document.documentElement.scrollHeight - window.innerHeight : 1;
-  const progress = docH > 0 ? Math.min(1, y / docH) : 0;
 
   return (
     <>
@@ -74,7 +76,7 @@ export function Navbar() {
                   to={l.to}
                   end={l.to === '/'}
                   className={({ isActive }) =>
-                    `group relative py-2 text-[11px] font-normal uppercase tracking-[0.28em] transition-colors duration-500 ${
+                    `group relative py-2 text-[11px] font-normal uppercase tracking-[0.3em] transition-colors duration-500 ${
                       isActive ? (onHero ? 'text-gold-300' : 'text-cocoa-900') : onHero ? 'text-white/80 hover:text-white' : 'text-cocoa-500 hover:text-cocoa-900'
                     }`
                   }
@@ -117,7 +119,7 @@ export function Navbar() {
           </div>
         </div>
         {/* Reading progress */}
-        <div className="h-px origin-left bg-gold-500" style={{ transform: `scaleX(${progress})` }} />
+        <div ref={progressBar} className="h-px origin-left scale-x-0 bg-gold-500 will-change-transform" />
       </header>
 
       {/* Mobile menu */}

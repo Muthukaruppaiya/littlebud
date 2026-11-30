@@ -48,7 +48,7 @@ export function Visual({
       <Heart className="absolute bottom-[18%] right-[16%] h-6 w-6 animate-float-slow text-white/80" />
       <div className="relative text-center">
         <span className="block text-7xl drop-shadow-sm transition-transform duration-700 group-hover:scale-125 group-hover:rotate-6">{emoji}</span>
-        {label && <span className="mt-3 block font-hand text-2xl text-cocoa-700/80">{label}</span>}
+        {label && <span className="mt-3 block t-script text-cocoa-700/80">{label}</span>}
       </div>
     </div>
   );

@@ -323,16 +323,16 @@ export function HeroVideo({ ready }: { ready: boolean }) {
         <span className="vf-corner right-0 top-0 rounded-tr-xl border-r-2 border-t-2" />
         <span className="vf-corner bottom-0 left-0 rounded-bl-xl border-b-2 border-l-2" />
         <span className="vf-corner bottom-0 right-0 rounded-br-xl border-b-2 border-r-2" />
-        <div className="hv-pop absolute left-5 top-4 flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[.2em] text-white/90">
+        <div className="hv-pop absolute left-5 top-4 flex items-center gap-2 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-white/90">
           <span className="vf-blink h-2 w-2 rounded-full bg-[#ff4d4d] shadow-[0_0_10px_#ff4d4d]" /> Rec
-          <span ref={timecode} className="ml-2 hidden font-mono tracking-normal text-white/75 sm:inline">
+          <span ref={timecode} className="ml-2 hidden font-sans tabular-nums tracking-normal text-white/75 sm:inline">
             00:00:00:00
           </span>
         </div>
-        <div className="hv-pop absolute right-5 top-4 font-mono text-[11px] text-white/75">
+        <div className="hv-pop absolute right-5 top-4 font-sans tabular-nums text-[11px] text-white/75">
           <span ref={counter}>001 / {FRAME_COUNT}</span>
         </div>
-        <div className="hv-pop absolute bottom-4 left-5 hidden font-mono text-[11px] text-white/70 sm:block">ISO 200 · f/2.8 · 1/250</div>
+        <div className="hv-pop absolute bottom-4 left-5 hidden font-sans tabular-nums text-[11px] text-white/70 sm:block">ISO 200 · f/2.8 · 1/250</div>
         {/* centre focus mark */}
         <div className="hv-intro absolute left-1/2 top-1/2 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 sm:block">
           <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white/50" />
@@ -343,7 +343,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
       {/* Title inside the picture */}
       <div className="pointer-events-none absolute inset-x-0 top-[17svh] z-20 text-center sm:top-1/2 sm:-translate-y-[58%]">
         <div className="hv-title">
-          <p className="hv-pop hero-title-glow font-hand text-2xl text-gold-300 sm:text-3xl">newborn &amp; baby photography · {SITE.city}</p>
+          <p className="hv-pop hero-title-glow t-script text-gold-300">newborn &amp; baby photography · {SITE.city}</p>
           <h1 id="hero-title" className="hero-title-glow mt-1 font-display font-light leading-[0.82] tracking-[-0.04em] text-white">
             <span className="sr-only">The Little Bud Photography — newborn and baby photographer in {SITE.city}</span>
             <span aria-hidden className="line-mask block text-[clamp(4.6rem,22vw,16rem)]">
@@ -361,24 +361,24 @@ export function HeroVideo({ ready }: { ready: boolean }) {
 
       {/* Middle caption */}
       <div className="hv-mid pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-[7vw] sm:right-auto sm:max-w-xl sm:px-0 sm:text-left">
-        <p className="hero-title-glow font-hand text-3xl text-gold-300">behind every frame</p>
-        <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
+        <p className="hero-title-glow t-script text-gold-300">behind every frame</p>
+        <p className="hero-title-glow t-h2 mt-1 text-white">
           patience, warmth <em className="text-gold-300">&amp; a lot of love.</em>
         </p>
       </div>
 
       {/* Second caption */}
       <div className="hv-mid2 pointer-events-none absolute inset-x-0 bottom-[16svh] z-20 px-8 text-center opacity-0 sm:bottom-[14svh] sm:left-auto sm:right-[7vw] sm:max-w-xl sm:px-0 sm:text-right">
-        <p className="hero-title-glow font-hand text-3xl text-gold-300">gentle &amp; baby-led</p>
-        <p className="hero-title-glow mt-1 font-display text-4xl font-light leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl">
+        <p className="hero-title-glow t-script text-gold-300">gentle &amp; baby-led</p>
+        <p className="hero-title-glow t-h2 mt-1 text-white">
           every smile, <em className="text-gold-300">at their own pace.</em>
         </p>
       </div>
 
       {/* End caption */}
       <div className="absolute inset-x-0 bottom-0 z-20 px-7 pb-20 motion-reduce:hidden text-center sm:bottom-[12svh] sm:left-[7vw] sm:right-auto sm:max-w-2xl sm:px-0 sm:pb-0 sm:text-left">
-        <p className="hv-end-fade invisible font-hand text-3xl text-gold-300 opacity-0">every tiny moment, forever</p>
-        <h2 className="mt-1 font-display text-[clamp(2.6rem,6.5vw,6rem)] font-light leading-[0.95] tracking-[-0.035em] text-white">
+        <p className="hv-end-fade invisible t-script text-gold-300 opacity-0">every tiny moment, forever</p>
+        <h2 className="t-display mt-1 text-white">
           <span className="line-mask block">
             <span className="hv-end-line block">Celebrating childhood</span>
           </span>
@@ -407,7 +407,7 @@ export function HeroVideo({ ready }: { ready: boolean }) {
               Catalogue
             </Link>
           </div>
-          <span className="hv-pop flex items-center gap-2 text-[11px] font-medium uppercase tracking-[.3em] text-white/85">
+          <span className="hv-pop flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.3em] text-white/85">
             Scroll to play <ArrowDown className="h-4 w-4 animate-bounce" />
           </span>
         </div>

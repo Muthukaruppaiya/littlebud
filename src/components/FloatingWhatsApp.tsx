@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, X } from 'lucide-react';
 import { SITE, waLink } from '../data/site';
 import { WhatsAppIcon } from './Icons';
-import { useScrollY } from '../hooks/useMotion';
+import { useScrollDerived, useScrollFrame } from '../hooks/useMotion';
+import { scrollToTop } from '../lib/smooth';
 
 /** Floating WhatsApp chat bubble + back-to-top button with a progress ring */
 export function FloatingWhatsApp() {
-  const y = useScrollY();
+  // 0 = top, 1 = past 320px, 2 = past 600px, 3 = deep in the page (re-renders only on change)
+  const stage = useScrollDerived((y) => (y > window.innerHeight * 4.4 ? 3 : y > 600 ? 2 : y > 320 ? 1 : 0));
+  const ring = useRef<SVGCircleElement>(null);
   const [bubble, setBubble] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -21,11 +24,9 @@ export function FloatingWhatsApp() {
     };
   }, [dismissed]);
 
-  const visible = y > 320;
-
-  const docH = typeof document !== 'undefined' ? document.documentElement.scrollHeight - window.innerHeight : 1;
-  const p = docH > 0 ? Math.min(1, y / docH) : 0;
+  const visible = stage >= 1;
   const C = 2 * Math.PI * 22;
+  useScrollFrame((p) => ring.current?.setAttribute('stroke-dashoffset', String(C * (1 - p))));
 
   return (
     <div
@@ -36,7 +37,7 @@ export function FloatingWhatsApp() {
       {/* Greeting bubble */}
       <div
         className={`relative w-56 origin-bottom-right rounded-3xl rounded-br-md bg-cream-200 p-4 pr-8 shadow-lift ring-1 ring-black/[0.06] transition-all duration-500 sm:w-64 ${
-          bubble && !dismissed && visible && y > (typeof window !== 'undefined' ? window.innerHeight * 4.4 : 0) ? 'scale-100 opacity-100' : 'pointer-events-none scale-75 opacity-0'
+          bubble && !dismissed && visible && stage === 3 ? 'scale-100 opacity-100' : 'pointer-events-none scale-75 opacity-0'
         }`}
         role="status"
       >
@@ -48,7 +49,7 @@ export function FloatingWhatsApp() {
         >
           <X className="h-4 w-4" />
         </button>
-        <p className="font-hand text-xl leading-tight text-gold-600">Hi there! 👋</p>
+        <p className="t-script leading-tight text-gold-600">Hi there! 👋</p>
         <p className="mt-1 text-sm text-cocoa-500">
           Expecting or have a little one? Ask {SITE.photographer.split(' ')[0]} about dates & packages.
         </p>
@@ -58,15 +59,16 @@ export function FloatingWhatsApp() {
         {/* Back to top with progress ring */}
         <button
           type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          onClick={() => scrollToTop(false)}
           aria-label="Back to top"
           className={`relative grid h-12 w-12 place-items-center rounded-full bg-cream-200 text-cocoa-600 shadow-soft transition-all duration-500 hover:-translate-y-1 ${
-            y > 600 ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+            stage >= 2 ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
           }`}
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden>
             <circle cx="24" cy="24" r="22" fill="none" stroke="#EEEBE5" strokeWidth="3" />
             <circle
+              ref={ring}
               cx="24"
               cy="24"
               r="22"
@@ -75,7 +77,7 @@ export function FloatingWhatsApp() {
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={C}
-              strokeDashoffset={C * (1 - p)}
+              strokeDashoffset={C}
             />
           </svg>
           <ArrowUp className="h-5 w-5" />

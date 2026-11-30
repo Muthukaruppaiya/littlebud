@@ -94,7 +94,7 @@ export function HeroExpand({ ready }: { ready: boolean }) {
       </div>
 
       {/* Giant words */}
-      <h1 id="hero-title" className="pointer-events-none absolute inset-0 z-10 font-display font-medium text-cocoa-800">
+      <h1 id="hero-title" className="pointer-events-none absolute inset-0 z-10 font-display text-cocoa-800">
         <span className="sr-only">The Little Bud Photography — newborn and baby photographer in {SITE.city}</span>
         <span aria-hidden className="hero-left line-mask absolute left-[4vw] top-[16svh] text-[clamp(4.2rem,15vw,15rem)] leading-[0.85] tracking-tight sm:top-1/2 sm:-translate-y-1/2">
           {chars('little')}
@@ -115,7 +115,7 @@ export function HeroExpand({ ready }: { ready: boolean }) {
           />
           <div className="hero-caption pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-ink-900/75 via-ink-900/10 to-transparent opacity-0">
             <div className="container-x pb-16 sm:pb-20">
-              <p className="font-hand text-3xl text-gold-300">every tiny moment, forever</p>
+              <p className="t-script text-gold-300">every tiny moment, forever</p>
               <p className="mt-2 max-w-3xl font-display text-4xl leading-[1.05] text-white sm:text-6xl lg:text-7xl">
                 Celebrating childhood <em className="text-gold-300">in photographs.</em>
               </p>
@@ -140,7 +140,7 @@ export function HeroExpand({ ready }: { ready: boolean }) {
               Catalogue <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
-          <span className="hero-pop hidden items-center gap-2 text-xs font-medium uppercase tracking-[.25em] text-cocoa-400 sm:flex">
+          <span className="hero-pop hidden items-center gap-2 text-xs font-medium uppercase tracking-[0.3em] text-cocoa-400 sm:flex">
             Scroll <ArrowDown className="h-4 w-4 animate-bounce" />
           </span>
         </div>
